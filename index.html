@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HAMO STORE</title>
+<title>HAMO STORE - v99</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;padding-bottom:90px}
-button{cursor:pointer}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .top{background:#1a1a2e;padding:14px;position:sticky;top:0;z-index:10;border-bottom:1px solid #2a2a4a}
 .top1{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .logo{font-weight:900;font-size:22px}.logo span{color:#f5c518}
@@ -53,32 +53,37 @@ button{cursor:pointer}
 </head>
 <body>
 
+<!-- لو شفت دي حمرا يبقى الجافاسكربت مش شغال - لو بقت خضرا يبقى كله تمام -->
+<div id="jsStatus" style="background:#E60000;color:#fff;padding:8px;font-weight:900;font-size:14px">⏳ جاري تشغيل الأزرار...</div>
+
 <div class="top">
 <div class="top1">
 <div class="logo">HAMO <span>STORE</span> 🎮</div>
-<button type="button" class="login-btn" data-action="goto" data-page="account" id="loginBtn">دخول / تسجيل 🔑</button>
-<div class="icons"><span data-action="goto" data-page="cart">🛒</span><span>🔔</span></div>
+<button type="button" class="login-btn" onclick="handleBtn(this)" data-action="goto" data-page="account" id="loginBtn">دخول / تسجيل 🔑</button>
+<div class="icons"><span onclick="handleBtn(this)" data-action="goto" data-page="cart">🛒</span><span>🔔</span></div>
 </div>
-<div class="search"><input id="searchInput" placeholder="🔍 ابحث عن باقة..."><button type="button" data-action="search">🔍</button></div>
+<div class="search"><input id="searchInput" placeholder="🔍 ابحث عن باقة..."><button type="button" onclick="handleBtn(this)" data-action="search">🔍</button></div>
 </div>
 
 <div class="cats">
-<button type="button" class="active" data-action="cat">الكل</button>
-<button type="button" data-action="cat">متجر</button>
-<button type="button" data-action="goto" data-page="wheel">مسابقات</button>
-<button type="button" data-action="goto" data-page="orders">طلباتي</button>
-<button type="button" data-action="goto" data-page="account">حسابي</button>
+<button type="button" class="active" onclick="handleBtn(this)" data-action="cat">الكل</button>
+<button type="button" onclick="handleBtn(this)" data-action="cat">متجر</button>
+<button type="button" onclick="handleBtn(this)" data-action="goto" data-page="wheel">مسابقات</button>
+<button type="button" onclick="handleBtn(this)" data-action="goto" data-page="orders">طلباتي</button>
+<button type="button" onclick="handleBtn(this)" data-action="goto" data-page="account">حسابي</button>
 </div>
+
+<!-- زرار اختبار - دوس عليه الأول -->
+<button type="button" onclick="alert('✅ الأزرار شغالة! دوس دخول دلوقتي')" style="background:#fff;color:#000;border:0;padding:10px 18px;border-radius:20px;font-weight:900;margin:6px">🧪 دوس هنا للاختبار - لو طلعت رسالة يبقى الأزرار شغالة</button>
 
 <div id="page-login">
 <div class="login-big">
 <h2 style="margin:0">👋 أهلا بيك في HAMO STORE</h2>
 <p class="small">سجل برقمك و ID ببجي - هتدخل على البطاقات والعجلة على طول</p>
-<input id="loginPhone" placeholder="📱 رقم الهاتف - 011...">
-<input id="loginId" placeholder="🎮 ID ببجي">
+<input id="loginPhone" placeholder="📱 رقم الهاتف - 011..." value="">
+<input id="loginId" placeholder="🎮 ID ببجي" value="">
 <input id="loginName" placeholder="👤 اسمك في اللعبة (اختياري)">
-<button type="button" class="btn" data-action="login" style="background:#25D366;color:#fff">🔑 تسجيل دخول - ادخل على البطاقات</button>
-<p class="small">لو الزرار مش شغال عندك، ابعتلي سكرين - بس ده هيشتغل إن شاء الله</p>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="login" style="background:#25D366;color:#fff">🔑 تسجيل دخول - ادخل على البطاقات</button>
 </div>
 </div>
 
@@ -86,12 +91,12 @@ button{cursor:pointer}
 <div class="sec"><h3>شحن الشدات - PUBG 🔥</h3><p>مكسب العجلة بيتفعل على البطاقات - مرة واحدة فقط - ولمدة يوم واحد</p></div>
 <div id="activePrizeBox"></div>
 <div class="grid" id="grid">
-<div class="card2 c1" data-name="60 شدة" data-index="0"><div class="img">🔥</div><b class="uc-text">60 شدة</b><div class="price">EGP 55.59</div><div class="after"></div><button type="button" data-action="buy" data-index="0">اشتري وادفع</button></div>
-<div class="card2 c2 hot" data-name="325 شدة" data-index="1"><span class="badge">الأكثر مبيعا 🔥</span><div class="img">💎</div><b class="uc-text">325 شدة</b><div class="price">EGP 280.21</div><div class="after"></div><button type="button" data-action="buy" data-index="1">اشتري وادفع</button></div>
-<div class="card2 c3" data-name="660 شدة" data-index="2"><div class="img">👑</div><b class="uc-text">660 شدة</b><div class="price">EGP 561.00</div><div class="after"></div><button type="button" data-action="buy" data-index="2">اشتري وادفع</button></div>
-<div class="card2 c4" data-name="1800 شدة" data-index="3"><div class="img">🚀</div><b class="uc-text">1800 شدة</b><div class="price">EGP 1,525.38</div><div class="after"></div><button type="button" data-action="buy" data-index="3">اشتري وادفع</button></div>
-<div class="card2 c5" data-name="3850 شدة" data-index="4"><div class="img">⭐</div><b class="uc-text">3850 شدة</b><div class="price">EGP 2,837.79</div><div class="after"></div><button type="button" data-action="buy" data-index="4">اشتري وادفع</button></div>
-<div class="card2 c6" data-name="8100 شدة" data-index="5"><div class="img">🏆</div><b class="uc-text">8100 شدة</b><div class="price">EGP 6,103.38</div><div class="after"></div><button type="button" data-action="buy" data-index="5">اشتري وادفع</button></div>
+<div class="card2 c1" data-name="60 شدة" data-index="0"><div class="img">🔥</div><b class="uc-text">60 شدة</b><div class="price">EGP 55.59</div><div class="after"></div><button type="button" onclick="handleBtn(this)" data-action="buy" data-index="0">اشتري وادفع</button></div>
+<div class="card2 c2 hot" data-name="325 شدة" data-index="1"><span class="badge">الأكثر مبيعا 🔥</span><div class="img">💎</div><b class="uc-text">325 شدة</b><div class="price">EGP 280.21</div><div class="after"></div><button type="button" onclick="handleBtn(this)" data-action="buy" data-index="1">اشتري وادفع</button></div>
+<div class="card2 c3" data-name="660 شدة" data-index="2"><div class="img">👑</div><b class="uc-text">660 شدة</b><div class="price">EGP 561.00</div><div class="after"></div><button type="button" onclick="handleBtn(this)" data-action="buy" data-index="2">اشتري وادفع</button></div>
+<div class="card2 c4" data-name="1800 شدة" data-index="3"><div class="img">🚀</div><b class="uc-text">1800 شدة</b><div class="price">EGP 1,525.38</div><div class="after"></div><button type="button" onclick="handleBtn(this)" data-action="buy" data-index="3">اشتري وادفع</button></div>
+<div class="card2 c5" data-name="3850 شدة" data-index="4"><div class="img">⭐</div><b class="uc-text">3850 شدة</b><div class="price">EGP 2,837.79</div><div class="after"></div><button type="button" onclick="handleBtn(this)" data-action="buy" data-index="4">اشتري وادفع</button></div>
+<div class="card2 c6" data-name="8100 شدة" data-index="5"><div class="img">🏆</div><b class="uc-text">8100 شدة</b><div class="price">EGP 6,103.38</div><div class="after"></div><button type="button" onclick="handleBtn(this)" data-action="buy" data-index="5">اشتري وادفع</button></div>
 </div>
 
 <div class="wheel-box">
@@ -99,7 +104,7 @@ button{cursor:pointer}
 <p class="small">ليك 3 لفات بس كل يوم - مبتتفتحش إلا لما تشتري بطاقة الأول - والمكسب ليوم واحد بس</p>
 <div id="wheelLockBox" class="locked-box">
 <b>🔒 العجلة مقفولة</b><br><span class="small">اشتري أي بطاقة الأول عشان تتفتح ليك 3 لفات النهارده</span><br>
-<button type="button" class="btn" data-action="scroll-cards" style="background:#f5c518">🛒 اشتري الأول وافتح العجلة</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="scroll-cards" style="background:#f5c518">🛒 اشتري الأول وافتح العجلة</button>
 </div>
 <div id="wheelPlayBox" class="hidden">
 <div class="wheel-wrap"><div class="pointer">⬇️</div>
@@ -116,9 +121,9 @@ button{cursor:pointer}
 <p id="wheelResult" style="color:#f5c518;font-weight:900"></p>
 <p id="spinLeft" style="font-weight:900">فاضلك: 3 لفات</p>
 <p id="spinUsed" class="small"></p>
-<button type="button" class="btn" data-action="spin" id="spinBtn" style="background:#f5c518">🎡 لف العجلة</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="spin" id="spinBtn" style="background:#f5c518">🎡 لف العجلة</button>
 <div id="myPrizesBox"></div>
-<button type="button" class="btn" data-action="wheel-order" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="wheel-order" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</button>
 </div>
 </div>
 
@@ -127,7 +132,7 @@ button{cursor:pointer}
 <input id="pubgId" placeholder="ID ببجي">
 <input id="playerName" placeholder="اسمك في اللعبة">
 <select id="payMethod"><option>فودافون كاش - 01208398454</option><option>أورانج كاش</option><option>انستا باي</option><option>محفظة</option></select>
-<div class="pay">فودافون كاش للتحويل:<b>01208398454</b>واتساب للطلبات:<b>01103160633</b><span class="small">حول على 01208398454 وبعدين اطلب على واتساب 01103160633</span></div>
+<div class="pay">فودافون كاش للتحويل:<b>01208398454</b>واتساب للطلبات:<b>01103160633</b></div>
 </div>
 </div>
 
@@ -136,123 +141,90 @@ button{cursor:pointer}
 <input id="phoneNum" placeholder="رقمك">
 <input id="pubgIdLogin" placeholder="ID ببجي">
 <input id="playerNameLogin" placeholder="اسمك في اللعبة">
-<button type="button" class="btn" data-action="register" style="background:#25D366;color:#fff">📱 تسجيل دخول</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="register" style="background:#25D366;color:#fff">📱 تسجيل دخول</button>
 <p id="accInfo" class="small"></p>
-<button type="button" class="btn" data-action="logout" style="background:#333;color:#fff">تسجيل خروج</button>
-<button type="button" class="btn" data-action="goto" data-page="store" style="background:#f5c518">ارجع للبطاقات</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="logout" style="background:#333;color:#fff">تسجيل خروج</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="goto" data-page="store" style="background:#f5c518">ارجع للبطاقات</button>
 </div>
 
-<div id="page-orders" class="card hidden"><h3>🧾 طلباتي</h3><p id="ordersList" class="small">لسه مفيش طلبات</p><button type="button" class="btn" data-action="goto" data-page="store" style="background:#f5c518">ارجع للمتجر</button></div>
-<div id="page-wheel" class="card hidden"><h3>🎡 مسابقات - عجلة الحظ</h3><p class="small">ارجع للمتجر والعب العجلة - 3 لفات بس كل يوم بعد الشراء</p><button type="button" class="btn" data-action="goto" data-page="store" style="background:#f5c518">ارجع للمتجر</button></div>
-<div id="page-cart" class="card hidden"><h3>🛒 السلة</h3><p class="small">اختار باقة ودوس اشتري وادفع</p><button type="button" class="btn" data-action="goto" data-page="store" style="background:#f5c518">ارجع للمتجر</button></div>
+<div id="page-orders" class="card hidden"><h3>🧾 طلباتي</h3><p id="ordersList" class="small">لسه مفيش طلبات</p><button type="button" class="btn" onclick="handleBtn(this)" data-action="goto" data-page="store" style="background:#f5c518">ارجع للمتجر</button></div>
+<div id="page-wheel" class="card hidden"><h3>🎡 مسابقات - عجلة الحظ</h3><p class="small">ارجع للمتجر والعب العجلة - 3 لفات بس كل يوم بعد الشراء</p><button type="button" class="btn" onclick="handleBtn(this)" data-action="goto" data-page="store" style="background:#f5c518">ارجع للمتجر</button></div>
+<div id="page-cart" class="card hidden"><h3>🛒 السلة</h3><p class="small">اختار باقة ودوس اشتري وادفع</p><button type="button" class="btn" onclick="handleBtn(this)" data-action="goto" data-page="store" style="background:#f5c518">ارجع للمتجر</button></div>
 
 <div id="payModal" class="modal hidden">
 <div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b id="modalTitle">ادفع ازاي؟</b><button type="button" data-action="close-pay" style="background:none;border:0;color:#fff;font-size:20px">✕</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><b id="modalTitle">ادفع ازاي؟</b><button type="button" onclick="handleBtn(this)" data-action="close-pay" style="background:none;border:0;color:#fff;font-size:20px">✕</button></div>
 <p class="small" id="modalDesc"></p>
 <div class="pay-opt">
-<button type="button" data-action="pay-vodafone" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح التطبيق + واتساب</small></button>
-<button type="button" data-action="pay-orange" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح التطبيق + واتساب</small></button>
-<button type="button" data-action="pay-insta" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح التطبيق + واتساب</small></button>
+<button type="button" onclick="handleBtn(this)" data-action="pay-vodafone" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح التطبيق + واتساب</small></button>
+<button type="button" onclick="handleBtn(this)" data-action="pay-orange" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح التطبيق + واتساب</small></button>
+<button type="button" onclick="handleBtn(this)" data-action="pay-insta" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح التطبيق + واتساب</small></button>
 </div>
-<button type="button" class="btn" data-action="confirm-pay" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+<button type="button" class="btn" onclick="handleBtn(this)" data-action="confirm-pay" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 <p class="small">الرقم: <b style="color:#f5c518">01208398454</b></p>
 </div>
 </div>
 
 <div class="bottom">
-<button type="button" class="active" data-action="goto" data-page="store"> <i>🏠</i> الرئيسية </button>
-<button type="button" data-action="goto" data-page="wheel"> <i>🎁</i> العروض </button>
-<button type="button" data-action="goto" data-page="wheel"> <i>🎡</i> الهدايا </button>
-<button type="button" data-action="goto" data-page="account"> <i>👤</i> الحساب </button>
+<button type="button" class="active" onclick="handleBtn(this)" data-action="goto" data-page="store"> <i>🏠</i> الرئيسية </button>
+<button type="button" onclick="handleBtn(this)" data-action="goto" data-page="wheel"> <i>🎁</i> العروض </button>
+<button type="button" onclick="handleBtn(this)" data-action="goto" data-page="wheel"> <i>🎡</i> الهدايا </button>
+<button type="button" onclick="handleBtn(this)" data-action="goto" data-page="account"> <i>👤</i> الحساب </button>
 </div>
 
 <script>
-(function(){
-  // ذاكرة آمنة - لو المتصفح مانعها، الموقع يفضل شغال
-  var store={};
-  function getLS(k){ try{return localStorage.getItem(k)||store[k]||""}catch(e){return store[k]||""} }
-  function setLS(k,v){ try{localStorage.setItem(k,v)}catch(e){} store[k]=v; }
-  function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
-  var userPhone=getLS("hamo_phone"), userPubgId=getLS("hamo_pubg_id"), userPlayerName=getLS("hamo_player_name");
-  var MAX_SPINS=3, SELL_NUMBER="01208398454", WHATSAPP="201103160633";
-  var baseItems=[{uc:60,price:55.59},{uc:325,price:280.21},{uc:660,price:561.00},{uc:1800,price:1525.38},{uc:3850,price:2837.79},{uc:8100,price:6103.38}];
-  var selected=null, isSpinning=false;
-  var prizes=["خصم 3% 🎁","خصم 2% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 1% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 3% 🎁"];
-  function getPrizesToday(){
-    if(getLS("hamo_prize_date")!==todayKey()){ setLS("hamo_wheel_prizes","[]"); setLS("hamo_prize_date",todayKey()); return []; }
-    try{return JSON.parse(getLS("hamo_wheel_prizes")||"[]")}catch(e){return []}
-  }
-  var allPrizes=getPrizesToday();
-  function getActiveBonus(){
-    var discount=0, extraUC=0, seenUC=0;
-    allPrizes.forEach(function(p){
-      if(p.indexOf("خصم 3%")>-1) discount=Math.max(discount,3);
-      if(p.indexOf("خصم 2%")>-1) discount=Math.max(discount,2);
-      if(p.indexOf("خصم 1%")>-1) discount=Math.max(discount,1);
-      if(p.indexOf("1 شدة")>-1){ seenUC++; if(seenUC<=2) extraUC+=1; }
+function getLS(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function setLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+var userPhone=getLS("hamo_phone"), userPubgId=getLS("hamo_pubg_id"), userPlayerName=getLS("hamo_player_name");
+var MAX_SPINS=3, SELL_NUMBER="01208398454", WHATSAPP="201103160633";
+var baseItems=[{uc:60,price:55.59},{uc:325,price:280.21},{uc:660,price:561.00},{uc:1800,price:1525.38},{uc:3850,price:2837.79},{uc:8100,price:6103.38}];
+var selected=null, isSpinning=false;
+var prizes=["خصم 3% 🎁","خصم 2% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 1% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 3% 🎁"];
+function getPrizesToday(){if(getLS("hamo_prize_date")!==todayKey()){setLS("hamo_wheel_prizes","[]");setLS("hamo_prize_date",todayKey());return []}try{return JSON.parse(getLS("hamo_wheel_prizes")||"[]")}catch(e){return []}}
+var allPrizes=getPrizesToday();
+function getActiveBonus(){var discount=0,extraUC=0,seenUC=0;allPrizes.forEach(function(p){if(p.indexOf("خصم 3%")>-1)discount=Math.max(discount,3);if(p.indexOf("خصم 2%")>-1)discount=Math.max(discount,2);if(p.indexOf("خصم 1%")>-1)discount=Math.max(discount,1);if(p.indexOf("1 شدة")>-1){seenUC++;if(seenUC<=2)extraUC+=1}});return{discount:discount,extraUC:extraUC}}
+function isLoggedIn(){return userPhone.length>=10&&userPubgId.length>0}
+function isUnlocked(){return getLS("hamo_bought")==="yes"||getLS("hamo_unlocked")==="yes"}
+function getCount(){return parseInt(getLS("hamo_spin_"+todayKey())||"0")||0}
+function el(id){return document.getElementById(id)}
+function showPage(p,btn){
+  if(!isLoggedIn()&&p!=="account"){p="login"}
+  ["login","store","account","orders","wheel","cart"].forEach(function(x){var e=el("page-"+x);if(e)e.classList.add("hidden")});
+  var t=el("page-"+p);if(t)t.classList.remove("hidden");
+  if(btn&&btn.closest&&btn.closest(".bottom")){document.querySelectorAll(".bottom button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active")}
+  if(p==="orders"){var o=[];try{o=JSON.parse(getLS("hamo_orders")||"[]")}catch(e){}el("ordersList").innerHTML=o.length?o.map(function(x){return "• "+x}).join("<br>"):"لسه مفيش طلبات"}
+  if(p==="account"){el("accInfo").innerHTML=isLoggedIn()?("📱 "+userPhone+"<br>🎮 ID: "+userPubgId):"لسه مسجلتش - سجل فوق"}
+  window.scrollTo({top:0});
+}
+function updateCards(){
+  try{
+    var b=getActiveBonus();
+    document.querySelectorAll("#grid .card2").forEach(function(card){
+      var i=parseInt(card.getAttribute("data-index"));var item=baseItems[i];if(!item)return;
+      var fp=item.price*(1-b.discount/100);var fu=item.uc+b.extraUC;
+      card.querySelector(".uc-text").innerText=fu+" شدة";
+      card.querySelector(".price").innerText="EGP "+fp.toFixed(2);
+      card.querySelector(".after").innerText=(b.discount>0||b.extraUC>0)?"✅ مكسب العجلة - مرة واحدة: "+(b.discount>0?"خصم "+b.discount+"% ":"")+(b.extraUC>0?"+ "+b.extraUC+" شدة":""):"";
     });
-    return {discount:discount, extraUC:extraUC};
-  }
-  function isLoggedIn(){ return userPhone.length>=10 && userPubgId.length>0; }
-  function isUnlocked(){ return getLS("hamo_bought")==="yes"||getLS("hamo_unlocked")==="yes"; }
-  function getCount(){ return parseInt(getLS("hamo_spin_"+todayKey())||"0")||0; }
-  function el(id){ return document.getElementById(id); }
-  function showPage(p,btn){
-    if(!isLoggedIn() && p!=="account"){ p="login"; }
-    ["login","store","account","orders","wheel","cart"].forEach(function(x){ var e=el("page-"+x); if(e) e.classList.add("hidden"); });
-    var t=el("page-"+p); if(t) t.classList.remove("hidden");
-    if(btn){ document.querySelectorAll(".bottom button").forEach(function(b){b.classList.remove("active")}); btn.classList.add("active"); }
-    if(p==="orders"){ var o=[]; try{o=JSON.parse(getLS("hamo_orders")||"[]")}catch(e){} el("ordersList").innerHTML=o.length?o.map(function(x){return "• "+x}).join("<br>"):"لسه مفيش طلبات"; }
-    if(p==="account"){ el("accInfo").innerHTML=isLoggedIn()?("📱 "+userPhone+"<br>🎮 ID: "+userPubgId):"لسه مسجلتش - سجل فوق"; }
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-  function updateCards(){
-    try{
-      var b=getActiveBonus();
-      document.querySelectorAll("#grid .card2").forEach(function(card){
-        var i=parseInt(card.getAttribute("data-index")); var item=baseItems[i]; if(!item) return;
-        var fp=item.price*(1-b.discount/100); var fu=item.uc+b.extraUC;
-        card.querySelector(".uc-text").innerText=fu+" شدة";
-        card.querySelector(".price").innerText="EGP "+fp.toFixed(2);
-        card.querySelector(".after").innerText=(b.discount>0||b.extraUC>0)?"✅ مكسب العجلة - مرة واحدة: "+(b.discount>0?"خصم "+b.discount+"% ":"")+(b.extraUC>0?"+ "+b.extraUC+" شدة":"")+" - ليوم واحد":"";
-      });
-      var box=el("activePrizeBox");
-      if(box) box.innerHTML=(b.discount>0||b.extraUC>0)?'<div class="prize-active">✅ مكسب العجلة متفعل - مرة واحدة - وينتهي النهارده</div>':"";
-      var lb=el("loginBtn"); if(lb && isLoggedIn()){ lb.innerText="👤 "+userPubgId+" ✅"; lb.style.background="#25D366"; }
-    }catch(e){}
-  }
-  function updateWheelUI(){
-    var lockBox=el("wheelLockBox"), playBox=el("wheelPlayBox"); if(!lockBox||!playBox) return;
-    if(!isUnlocked()){ lockBox.classList.remove("hidden"); playBox.classList.add("hidden"); return; }
-    lockBox.classList.add("hidden"); playBox.classList.remove("hidden");
-    var used=getCount(), left=MAX_SPINS-used; if(left<0) left=0;
-    el("spinLeft").innerText="فاضلك: "+left+" لفات";
-    el("spinUsed").innerText="لعبت "+used+" من 3 النهارده - "+(left>0?"فاضل "+left:"خلصت");
-    var btn=el("spinBtn");
-    if(left<=0||isSpinning){ btn.disabled=true; btn.innerText="⛔ خلصت 3 لفات - جرب بكرة 🎡"; btn.style.opacity="0.5"; }
-    else{ btn.disabled=false; btn.innerText="🎡 لف العجلة ( فاضل "+left+" )"; btn.style.opacity="1"; }
-    var mp=el("myPrizesBox"); if(mp && allPrizes.length) mp.innerHTML='<div class="prize-active"><b>جوايزك - ليوم واحد بس:</b><br>'+allPrizes.map(function(p){return "• "+p}).join("<br>")+'</div>';
-  }
-  function doLoginFrom(phone,id,name){
-    if(!phone||phone.length<10){ alert("اكتب رقم الهاتف صح - 11 رقم"); return false; }
-    if(!id){ alert("اكتب ID ببجي"); return false; }
-    userPhone=phone; userPubgId=id; userPlayerName=name||"";
-    setLS("hamo_phone",phone); setLS("hamo_pubg_id",id); setLS("hamo_player_name",userPlayerName);
-    try{ el("pubgId").value=id; el("playerName").value=userPlayerName; }catch(e){}
-    updateCards(); updateWheelUI();
-    alert("أهلا بيك ✅ دخلت على البطاقات والعجلة");
-    showPage("store");
-    return true;
-  }
-  function sendWhatsApp(methodName){
-    if(!selected) return;
-    var id=(el("pubgId").value||"").trim()||userPubgId;
-    var pname=(el("playerName").value||"").trim()||userPlayerName;
-    var msg="أهلا HAMO 🔥%0Aرقمي: "+userPhone+"%0AID ببجي: "+id+"%0Aالاسم: "+(pname||"-")+"%0Aعايز: "+selected.uc+" شدة%0A"+(selected.extraUC>0?"هدية العجلة: + "+selected.extraUC+" شدة%0A":"")+(selected.discount>0?"خصم العجلة: "+selected.discount+"% %0A":"")+"الإجمالي: "+selected.finalUC+" شدة%0Aالسعر: EGP "+selected.finalPrice.toFixed(2)+"%0Aالدفع: "+methodName+"%0Aحولت على: 01208398454";
-    window.open("https://wa.me/"+WHATSAPP+"?text="+msg,"_blank");
-  }
-  function openPay(app){
-    if(!selected) return;
-    var a=Math.round(selected.finalPrice);
-    if(app==="vodafone"){ sendWhatsApp("فودافون كاش"); window.location.href="intent://com.vodafone.cash#Intent;scheme=vodafone;package=com.vodafone.cash;en
+    var box=el("activePrizeBox");if(box)box.innerHTML=(b.discount>0||b.extraUC>0)?'<div class="prize-active">✅ مكسب العجلة متفعل - مرة واحدة - وينتهي النهارده</div>':"";
+    var lb=el("loginBtn");if(lb&&isLoggedIn()){lb.innerText="👤 "+userPubgId+" ✅";lb.style.background="#25D366"}
+  }catch(e){}
+}
+function updateWheelUI(){
+  var lockBox=el("wheelLockBox"),playBox=el("wheelPlayBox");if(!lockBox||!playBox)return;
+  if(!isUnlocked()){lockBox.classList.remove("hidden");playBox.classList.add("hidden");return}
+  lockBox.classList.add("hidden");playBox.classList.remove("hidden");
+  var used=getCount(),left=MAX_SPINS-used;if(left<0)left=0;
+  el("spinLeft").innerText="فاضلك: "+left+" لفات";
+  el("spinUsed").innerText="لعبت "+used+" من 3 النهارده";
+  var btn=el("spinBtn");
+  if(left<=0||isSpinning){btn.disabled=true;btn.innerText="⛔ خلصت 3 لفات - جرب بكرة 🎡";btn.style.opacity="0.5"}else{btn.disabled=false;btn.innerText="🎡 لف العجلة ( فاضل "+left+" )";btn.style.opacity="1"}
+  var mp=el("myPrizesBox");if(mp&&allPrizes.length)mp.innerHTML='<div class="prize-active"><b>جوايزك - ليوم واحد بس:</b><br>'+allPrizes.map(function(p){return "• "+p}).join("<br>")+'</div>';
+}
+function sendWhatsApp(methodName){
+  if(!selected)return;
+  var id=(el("pubgId").value||"").trim()||userPubgId;
+  var pname=(el("playerName").value||"").trim()||userPlayerName;
+  var msg="أهلا HAMO 🔥%0Aرقمي: "+userPhone+"%0AID ببجي: "+id+"%0Aالاسم: "+(pname||"-")+"%0Aعايز: "+selected.uc+" شدة%0A"+(selected.extraUC>0?"هدية العجلة: + "+selected.extraUC+" شدة%0A":"")+(selected.discount>0?"خصم العجلة: "+selected.discount+"% %0A":"")+"الإجمالي: "+selected.finalUC+" شدة%0Aالسعر: EGP "+selected.finalPrice.toFixed(2)+"%0Aالدفع: "+methodName+"%0Aحولت على: 01208398454";
+  window.open("https://wa.me/"+WHATSAPP+"?text="+
