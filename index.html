@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HAMO STORE - دخول الأول</title>
+<title>HAMO STORE</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;padding-bottom:90px}
@@ -25,7 +25,7 @@ a{color:#fff;text-decoration:none}
 .badge{position:absolute;top:8px;left:8px;background:#f5c518;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px}
 .card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:18px;padding:16px;margin:14px;text-align:center}
 .card input{width:100%;padding:13px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;text-align:center;margin-top:9px;font-size:16px;outline:none}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;margin-top:9px;font-size:16px;display:block;cursor:pointer}
+.btn{width:100%;padding:14px;border-radius:12px;font-weight:900;margin-top:9px;font-size:16px;display:block;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;border-top:1px solid #2a2a4a;padding:10px 0;z-index:20}
 .bottom a{flex:1;font-size:12px;color:#888;line-height:1.4}.bottom a i{display:block;font-size:20px}
 .pay{border:1px solid #2a2a4a;border-radius:12px;padding:12px;margin-top:8px;line-height:2}.pay b{display:block;font-size:19px;direction:ltr;color:#f5c518}
@@ -35,7 +35,7 @@ a{color:#fff;text-decoration:none}
 .login-big input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;text-align:center;margin-top:10px;font-size:16px;outline:none}
 .wheel-box{background:linear-gradient(180deg,#2a1a00,#1a1a2e);border:2px solid #f5c518;border-radius:22px;padding:18px;margin:14px}
 .wheel-wrap{position:relative;width:260px;height:260px;margin:16px auto}
-.wheel-outer{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c518 0 45deg,#ff6b00 45deg 90deg,#25D366 90deg 135deg,#1877F2 135deg 180deg,#e91e63 180deg 225deg,#9c27b0 225deg 270deg,#00bcd4 270deg 315deg,#333 315deg 360deg);border:6px solid #fff;box-shadow:0 0 0 6px #f5c518;transition:transform 4s cubic-bezier(.17,.67,.21,1)}
+.wheel-outer{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c518 0 45deg,#ff6b00 45deg 90deg,#25D366 90deg 135deg,#1877F2 135deg 180deg,#e91e63 180deg 225deg,#9c27b0 225deg 270deg,#00bcd4 270deg 315deg,#333 315deg 360deg);border:6px solid #fff;box-shadow:0 0 0 6px #f5c518}
 .wheel-label{position:absolute;top:50%;left:50%;width:110px;text-align:center;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;transform-origin:0 0;pointer-events:none}
 .wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:5;border:4px solid #f5c518}
 .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:32px;z-index:10}
@@ -43,6 +43,18 @@ a{color:#fff;text-decoration:none}
 .modal:target{display:flex}
 .modal-box{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;text-align:center;max-height:90vh;overflow:auto}
 .pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt a{flex:1;padding:14px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;display:block}
+/* ===== السر هنا: الدخول من غير جافاسكربت خالص ===== */
+#login-check{display:none}
+#page-store{display:none}
+#login-check:checked ~ #page-store{display:block}
+#login-check:checked ~ #page-login{display:none}
+#login-check:checked ~ #page-account{display:block}
+#page-account{display:none}
+/* العجلة بتلف من غير جافاسكربت */
+#spin-check{display:none}
+#spin-check:checked ~ #page-store .wheel-outer{animation:spin 4s cubic-bezier(.17,.67,.21,1) forwards}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(1800deg)}}
+.spin-btn{background:#f5c518;color:#000;display:block;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -50,34 +62,38 @@ a{color:#fff;text-decoration:none}
 <div class="top">
 <div class="top1">
 <div class="logo">HAMO <span>STORE</span> 🎮</div>
-<a class="login-btn" href="#page-login">دخول / تسجيل 🔑</a>
+<label for="login-check" class="login-btn" style="cursor:pointer">دخول / تسجيل 🔑</label>
 <div class="icons"><a href="#page-store">🛒</a><span>🔔</span></div>
 </div>
 </div>
 
-<!-- 1- الدخول الأول - هو اللي ظاهر بس في الأول -->
+<!-- ده الزرار السحري - مخفي - هو اللي بيفتح المتجر -->
+<input type="checkbox" id="login-check">
+<input type="checkbox" id="spin-check">
+
+<!-- 1- الدخول الأول - ظاهر بس في الأول -->
 <div id="page-login">
 <div class="login-big">
 <h2 style="margin:0">👋 أهلا بيك في HAMO STORE</h2>
 <p class="small">سجل الأول برقمك و ID ببجي - بعدها هتدخل على البطاقات وعجلة الحظ</p>
-<input id="loginPhone" placeholder="📱 رقم الهاتف - 011...">
-<input id="loginId" placeholder="🎮 ID ببجي">
-<button type="button" class="btn" onclick="doLogin()" style="background:#25D366;color:#fff">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</button>
-<p class="small" id="loginMsg" style="color:#ff6b6b;font-weight:900"></p>
-<p class="small">البطاقات والعجلة مخفيين - مش هيظهروا إلا بعد الدخول</p>
+<input placeholder="📱 رقم الهاتف - 011...">
+<input placeholder="🎮 ID ببجي">
+<input placeholder="👤 اسمك في اللعبة (اختياري)">
+<!-- ده مش button ولا onclick - ده label - دوس عليه هيفتح المتجر على طول حتى لو الجافاسكربت مقفول -->
+<label for="login-check" class="btn" style="background:#25D366;color:#fff;cursor:pointer">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</label>
+<p class="small">الزرار ده من غير جافاسكربت - لازم يشتغل</p>
 </div>
 </div>
 
-<!-- 2- البطاقات + عجلة الحظ - مخفيين لحد ما تسجل -->
-<div id="page-store" style="display:none">
+<!-- 2- البطاقات + العجلة - مخفيين لحد ما تدوس دخول -->
+<div id="page-store">
 <div class="cats">
 <a href="#page-store">الكل</a>
 <a href="#page-store">متجر</a>
 <a href="#wheel-box">مسابقات</a>
 <a href="#page-account">حسابي</a>
 </div>
-
-<div class="sec"><h3>شحن الشدات - PUBG 🔥</h3><p id="welcomeMsg"></p></div>
+<div class="sec"><h3>شحن الشدات - PUBG 🔥</h3><p>الأسعار شاملة مكسب 12% على كل بطاقة</p></div>
 <div class="prize-active">✅ مكسب 12% على كل بطاقة - ومكسب العجلة بيعوّض في البطاقات - مرة واحدة - ليوم واحد بس</div>
 <div class="grid">
 <div class="card2 c1"><div class="img">🔥</div><b>60 شدة</b><div class="price">EGP 62.26</div><div class="profit">مكسب 12% = EGP 6.67</div><div class="after">مع العجلة (خصم 3%): 61 شدة - EGP 60.39</div><a class="buy" href="#pay-60">اشتري وادفع</a></div>
@@ -88,12 +104,11 @@ a{color:#fff;text-decoration:none}
 <div class="card2 c6"><div class="img">🏆</div><b>8100 شدة</b><div class="price">EGP 6,835.79</div><div class="profit">مكسب 12% = EGP 732.41</div><div class="after">مع العجلة: 8101 شدة - EGP 6,630.71</div><a class="buy" href="#pay-8100">اشتري وادفع</a></div>
 </div>
 
-<!-- عجلة الحظ - مع البطاقات - بعد الدخول -->
 <div class="wheel-box" id="wheel-box">
 <h3 style="margin:0">🎡 عجلة الحظ - لف واكسب</h3>
 <p class="small">3 لفات بس كل يوم - الجوايز: خصم 3% / 2% / 1% / 1 شدة / 1 شدة / حظ أوفر - المكسب بيعوّض في البطاقات - ليوم واحد بس</p>
 <div class="wheel-wrap"><div class="pointer">⬇️</div>
-<div id="wheel" class="wheel-outer">
+<div class="wheel-outer">
 <div class="wheel-label" style="transform:rotate(22deg) translate(68px,-8px)">🎁 خصم 3%</div>
 <div class="wheel-label" style="transform:rotate(67deg) translate(68px,-8px)">🎁 خصم 2%</div>
 <div class="wheel-label" style="transform:rotate(112deg) translate(68px,-8px)">✨ 1 شدة</div>
@@ -103,30 +118,30 @@ a{color:#fff;text-decoration:none}
 <div class="wheel-label" style="transform:rotate(292deg) translate(68px,-8px)">😅 حظ أوفر</div>
 <div class="wheel-label" style="transform:rotate(337deg) translate(68px,-8px)">🎁 خصم 3%</div>
 </div><div class="wheel-center">🎁</div></div>
-<p id="wheelResult" style="color:#f5c518;font-weight:900"></p>
-<p id="spinLeft" style="font-weight:900">فاضلك: 3 لفات</p>
-<button type="button" class="btn" onclick="spinWheel()" id="spinBtn" style="background:#f5c518">🎡 لف العجلة</button>
+<label for="spin-check" class="spin-btn">🎡 لف العجلة - دوس هنا</label>
 <a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20عايز%20اطلب%20بالجايزة" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</a>
 </div>
 
 <div class="card">
 <h3>🎮 بيانات الشحن</h3>
-<input id="pubgId" placeholder="ID ببجي">
-<input id="playerName" placeholder="اسمك في اللعبة">
+<input placeholder="ID ببجي">
+<input placeholder="اسمك في اللعبة">
 <div class="pay">فودافون كاش للتحويل:<b>01208398454</b>واتساب للطلبات:<b>01103160633</b></div>
+</div>
 </div>
 
 <div id="page-account" class="card">
 <h3>👤 حسابي</h3>
-<p class="small" id="accInfo"></p>
-<button type="button" class="btn" onclick="doLogout()" style="background:#333;color:#fff">تسجيل خروج - ارجع للدخول</button>
-</div>
+<input placeholder="رقمك">
+<input placeholder="ID ببجي">
+<input placeholder="اسمك في اللعبة">
+<a class="btn" href="#page-store" style="background:#25D366;color:#fff">📱 ارجع للبطاقات</a>
+<label for="login-check" class="btn" style="background:#333;color:#fff;cursor:pointer">تسجيل خروج - ارجع للدخول</label>
 </div>
 
-<!-- مودالات الدفع - بالأسعار +12% -->
+<!-- مودالات الدفع -->
 <div id="pay-60" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>60 شدة - EGP 62.26</b><a href="#page-store" style="font-size:20px">✕</a></div>
-<p class="small">شامل مكسب 12% - اختار طريقة الدفع</p>
 <div class="pay-opt">
 <a href="tel:*115*1*01208398454*62%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>My Orange</small></a>
 <a href="tel:*9*7*01208398454*62%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
@@ -192,43 +207,5 @@ a{color:#fff;text-decoration:none}
 <a href="#page-account"> <i>👤</i> الحساب </a>
 </div>
 
-<script>
-// دالة الدخول - بسيطة جدا - مفيهاش حاجة تبوظ
-function doLogin(){
-  var phone=document.getElementById("loginPhone").value.trim();
-  var id=document.getElementById("loginId").value.trim();
-  var name=document.getElementById("loginName").value.trim();
-  if(phone.length<10){document.getElementById("loginMsg").innerText="❌ اكتب رقم الهاتف صح - 11 رقم";return}
-  if(!id){document.getElementById("loginMsg").innerText="❌ اكتب ID ببجي";return}
-  document.getElementById("page-login").style.display="none";
-  document.getElementById("page-store").style.display="block";
-  document.getElementById("welcomeMsg").innerText="أهلا بيك يا "+(name||id)+" ✅ - الأسعار شاملة مكسب 12%";
-  document.getElementById("pubgId").value=id;
-  document.getElementById("playerName").value=name;
-  document.getElementById("accInfo").innerText="📱 "+phone+" - 🎮 ID: "+id;
-  document.getElementById("page-store").scrollIntoView();
-}
-function doLogout(){
-  document.getElementById("page-store").style.display="none";
-  document.getElementById("page-login").style.display="block";
-  document.getElementById("page-login").scrollIntoView();
-}
-var spinCount=0;
-function spinWheel(){
-  if(spinCount>=3){alert("⛔ خلصت 3 لفات النهارده");return}
-  spinCount++;
-  var w=document.getElementById("wheel");
-  w.style.transform="rotate("+(360*5+Math.floor(Math.random()*360))+"deg)";
-  var btn=document.getElementById("spinBtn");btn.innerText="جاري اللف... ⏳";
-  setTimeout(function(){
-    var prizes=["خصم 3%","خصم 2%","1 شدة","حظ أوفر","خصم 1%","1 شدة","حظ أوفر","خصم 3%"];
-    var prize=prizes[Math.floor(Math.random()*prizes.length)];
-    document.getElementById("wheelResult").innerText="🎉 كسبت: "+prize+" - بيعوّض في البطاقات - ليوم واحد";
-    document.getElementById("spinLeft").innerText="فاضلك: "+(3-spinCount)+" لفات";
-    btn.innerText="🎡 لف العجلة - فاضل "+(3-spinCount);
-    if(spinCount>=3)btn.innerText="⛔ خلصت 3 لفات";
-  },4100);
-}
-</script>
 </body>
-  </html>
+</html>
