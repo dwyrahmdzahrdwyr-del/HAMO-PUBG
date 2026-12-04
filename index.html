@@ -40,6 +40,7 @@ a{color:#fff;text-decoration:none}
 .modal:target{display:flex}
 .modal-box{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;text-align:center;max-height:92vh;overflow:auto}
 .pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt button{flex:1;padding:14px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;border:0;cursor:pointer}
+.pay-num{background:#0f0f1a;border:1px dashed #f5c518;border-radius:12px;padding:10px;margin-top:10px;font-size:15px}
 #login-check{display:none}
 #page-store{display:none}
 #login-check:checked ~ #page-store{display:block}
@@ -109,67 +110,72 @@ a{color:#fff;text-decoration:none}
 </div>
 </div>
 
-<!-- مودالات الدفع - بيفتح التطبيق على طول - مش المتجر -->
+<!-- مودالات الدفع - الدفع على الرقم 01208398454 من غير متجر -->
 <div id="pay-60" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>60 شدة - EGP 62.26</b><a href="#page-store" style="font-size:20px">✕</a></div>
-<p class="small">اختار طريقة الدفع - هيفتح التطبيق على طول - مش المتجر</p>
+<p class="small">دوس على طريقة الدفع - هيفتحلك الدفع على الرقم على طول - من غير متجر</p>
 <div class="pay-opt">
-<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></button>
-<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح فودافون كاش</small></button>
-<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح InstaPay</small></button>
+<button type="button" onclick="payOrange(62)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>ادفع على 01208398454</small></button>
+<button type="button" onclick="payVodafone(62)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>ادفع على 01208398454</small></button>
+<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح التطبيق</small></button>
 </div>
-<button type="button" class="btn" onclick="sendWA('60 شدة','EGP 62.26','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
-<p class="small">حول على: <b style="color:#f5c518">01208398454</b> من جوه التطبيق</p>
+<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b><br><button type="button" onclick="copyNum()" style="background:#f5c518;color:#000;border:0;padding:8px 14px;border-radius:10px;font-weight:900;margin-top:6px">📋 انسخ الرقم</button></div>
+<button type="button" class="btn" onclick="sendWA('60 شدة','EGP 62.26','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 </div></div>
 
 <div id="pay-325" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>325 شدة - EGP 313.84</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="payOrange(314)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="payVodafone(314)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
-<button type="button" class="btn" onclick="sendWA('325 شدة','EGP 313.84','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="btn" onclick="sendWA('325 شدة','EGP 313.84','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 </div></div>
 
 <div id="pay-660" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>660 شدة - EGP 628.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="payOrange(628)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="payVodafone(628)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
-<button type="button" class="btn" onclick="sendWA('660 شدة','EGP 628.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="btn" onclick="sendWA('660 شدة','EGP 628.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 </div></div>
 
 <div id="pay-1800" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>1800 شدة - EGP 1,708.43</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="payOrange(1708)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="payVodafone(1708)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
-<button type="button" class="btn" onclick="sendWA('1800 شدة','EGP 1,708.43','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="btn" onclick="sendWA('1800 شدة','EGP 1,708.43','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 </div></div>
 
 <div id="pay-3850" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>3850 شدة - EGP 3,178.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="payOrange(3178)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="payVodafone(3178)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
-<button type="button" class="btn" onclick="sendWA('3850 شدة','EGP 3,178.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="btn" onclick="sendWA('3850 شدة','EGP 3,178.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 </div></div>
 
 <div id="pay-8100" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>8100 شدة - EGP 6,835.79</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="payOrange(6836)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="payVodafone(6836)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
-<button type="button" class="btn" onclick="sendWA('8100 شدة','EGP 6,835.79','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="btn" onclick="sendWA('8100 شدة','EGP 6,835.79','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
 </div></div>
 
 <div class="bottom">
@@ -180,32 +186,27 @@ a{color:#fff;text-decoration:none}
 </div>
 
 <script>
-// ===== افتح التطبيق على طول - من غير ما يروح المتجر =====
-function openApp(type){
-  var pkg="", scheme="";
-  if(type==="orange"){ pkg="com.orange.myorange"; scheme="myorange://"; }
-  if(type==="vodafone"){ pkg="com.vodafone.cash"; scheme="vodafonecash://"; }
-  if(type==="insta"){ pkg="eg.com.instapay"; scheme="instapay://"; }
-
-  // 1- حاول تفتح بالـ scheme بتاع التطبيق
-  var iframe=document.createElement("iframe");
-  iframe.style.display="none";
-  iframe.src=scheme;
-  document.body.appendChild(iframe);
-  setTimeout(function(){ try{document.body.removeChild(iframe)}catch(e){} },800);
-
-  // 2- حاول تفتح بالـ package - من غير fallback للمتجر
-  // ده اللي بيفتح التطبيق لو منزل - ومش بيوديك المتجر
-  setTimeout(function(){
-    window.location.href="intent://#Intent;package="+pkg+";action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
-  },300);
-
-  // 3- لو فودافون كاش مش منزل - جرب أنا فودافون
-  if(type==="vodafone"){
-    setTimeout(function(){
-      window.location.href="intent://#Intent;package=com.vodafone.android.myvodafone;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
-    },900);
-  }
+// ===== الدفع على الرقم 01208398454 - من غير متجر خالص =====
+// فودافون: كود التحويل *9*7*الرقم*المبلغ# - بيفتح قايمة فودافون كاش على طول
+function payVodafone(amount){
+  try{ navigator.clipboard.writeText("01208398454"); }catch(e){}
+  window.location.href="tel:*9*7*01208398454*"+amount+"%23";
+}
+// أورانج: كود التحويل *115*1*الرقم*المبلغ# - بيفتح قايمة أورانج كاش على طول
+function payOrange(amount){
+  try{ navigator.clipboard.writeText("01208398454"); }catch(e){}
+  window.location.href="tel:*115*1*01208398454*"+amount+"%23";
+}
+// انستا باي: افتح التطبيق بالـ package الصح - من غير fallback للمتجر
+function openInsta(){
+  window.location.href="intent://#Intent;package=com.egyptianbanks.instapay;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+}
+function copyNum(){
+  try{ navigator.clipboard.writeText("01208398454"); alert("✅ اتنسخ الرقم: 01208398454"); }catch(e){ alert("الرقم: 01208398454"); }
+}
+// لو عايز تفتح أنا فودافون نفسه - بالـ package الصح
+function openVodafoneApp(){
+  window.location.href="intent://#Intent;package=com.emeint.android.myservices;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
 }
 
 // ===== الدخول يفضل متسجل =====
