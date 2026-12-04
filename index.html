@@ -39,8 +39,22 @@ a{color:#fff;text-decoration:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .modal:target{display:flex}
 .modal-box{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;text-align:center;max-height:92vh;overflow:auto}
-.pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt button{flex:1;padding:14px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;border:0;cursor:pointer}
-.pay-num{background:#0f0f1a;border:1px dashed #f5c518;border-radius:12px;padding:10px;margin-top:10px;font-size:15px}
+/* ===== صفحة التحويل زي صورتك بالظبط ===== */
+.transfer{background:#fff;color:#111;border-radius:22px 22px 0 0;padding:0 0 18px;text-align:right;overflow:hidden}
+.transfer-head{background:#000;color:#fff;text-align:center;padding:16px;font-weight:900;font-size:18px;position:relative}
+.transfer-head a{position:absolute;left:14px;top:14px;color:#fff;font-size:20px}
+.transfer-balance{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#000;color:#fff}
+.transfer-balance b{font-size:18px}
+.transfer-body{padding:16px}
+.transfer-body label{font-weight:900;font-size:15px;display:block;margin:14px 0 8px;text-align:right}
+.transfer-input{display:flex;align-items:center;gap:10px;border:1.5px solid #f5c518;border-radius:14px;padding:14px;background:#fff}
+.transfer-input input{border:0;outline:none;flex:1;font-size:18px;font-weight:900;text-align:left;direction:ltr;color:#111}
+.transfer-input span{color:#888;font-size:14px}
+.transfer-num{display:flex;align-items:center;gap:10px;border:1.5px solid #f5c518;border-radius:14px;padding:14px;background:#fff}
+.transfer-num input{border:0;outline:none;flex:1;font-size:19px;font-weight:900;text-align:center;direction:ltr;color:#111}
+.transfer-btn{background:#f5c518;color:#000;border:0;width:100%;padding:16px;border-radius:14px;font-weight:900;font-size:17px;margin-top:16px;cursor:pointer}
+.transfer-btn:disabled{opacity:.4}
+.pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt button{flex:1;padding:13px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;border:0;cursor:pointer}
 #login-check{display:none}
 #page-store{display:none}
 #login-check:checked ~ #page-store{display:block}
@@ -110,72 +124,127 @@ a{color:#fff;text-decoration:none}
 </div>
 </div>
 
-<!-- مودالات الدفع - الدفع على الرقم 01208398454 من غير متجر -->
-<div id="pay-60" class="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>60 شدة - EGP 62.26</b><a href="#page-store" style="font-size:20px">✕</a></div>
-<p class="small">دوس على طريقة الدفع - هيفتحلك الدفع على الرقم على طول - من غير متجر</p>
+<!-- ===== 60 شدة - صفحة تحويل فلوس زي صورتك ===== -->
+<div id="pay-60" class="modal"><div class="modal-box" style="background:#fff;padding:0">
+<div class="transfer">
+<div class="transfer-head">تحويل فلوس <a href="#page-store">✕</a></div>
+<div class="transfer-body">
+<label>المبلغ</label>
+<div class="transfer-input"><span>💰</span><input value="62.26" readonly><span>جنيه</span></div>
+<p class="small" style="text-align:center">يمكنك إدخال مبلغ يتراوح بين 5 جنيه و 60000 جنيه</p>
+<label>تحويل إلى</label>
+<div class="transfer-num"><span>👤</span><input value="01208398454" readonly><span>📞</span></div>
+<p class="small" style="text-align:center">60 شدة - EGP 62.26</p>
 <div class="pay-opt">
-<button type="button" onclick="payOrange(62)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>ادفع على 01208398454</small></button>
-<button type="button" onclick="payVodafone(62)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>ادفع على 01208398454</small></button>
-<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح التطبيق</small></button>
+<button type="button" onclick="openApp('orange',62)" style="background:#FF7900;color:#fff">🟠 أورانج كاش<br><small>افتح التطبيق</small></button>
+<button type="button" onclick="openApp('vodafone',62)" style="background:#E60000;color:#fff">🔴 فودافون كاش<br><small>افتح التطبيق</small></button>
+<button type="button" onclick="openApp('insta',62)" style="background:#000;color:#fff">💜 انستا باي<br><small>افتح التطبيق</small></button>
 </div>
-<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b><br><button type="button" onclick="copyNum()" style="background:#f5c518;color:#000;border:0;padding:8px 14px;border-radius:10px;font-weight:900;margin-top:6px">📋 انسخ الرقم</button></div>
+<button type="button" class="transfer-btn" onclick="goPay('orange',62)">تحويل - افتح التطبيق وحوّل</button>
 <button type="button" class="btn" onclick="sendWA('60 شدة','EGP 62.26','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+</div>
+</div>
 </div></div>
 
-<div id="pay-325" class="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>325 شدة - EGP 313.84</b><a href="#page-store" style="font-size:20px">✕</a></div>
+<!-- 325 -->
+<div id="pay-325" class="modal"><div class="modal-box" style="background:#fff;padding:0">
+<div class="transfer">
+<div class="transfer-head">تحويل فلوس <a href="#page-store">✕</a></div>
+<div class="transfer-body">
+<label>المبلغ</label>
+<div class="transfer-input"><span>💰</span><input value="313.84" readonly><span>جنيه</span></div>
+<label>تحويل إلى</label>
+<div class="transfer-num"><span>👤</span><input value="01208398454" readonly><span>📞</span></div>
+<p class="small" style="text-align:center">325 شدة - EGP 313.84</p>
 <div class="pay-opt">
-<button type="button" onclick="payOrange(314)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="payVodafone(314)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="openApp('orange',314)" style="background:#FF7900;color:#fff">🟠 أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone',314)" style="background:#E60000;color:#fff">🔴 فودافون كاش</button>
+<button type="button" onclick="openApp('insta',314)" style="background:#000;color:#fff">💜 انستا باي</button>
 </div>
-<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="transfer-btn" onclick="goPay('vodafone',314)">تحويل - افتح التطبيق وحوّل</button>
 <button type="button" class="btn" onclick="sendWA('325 شدة','EGP 313.84','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+</div>
+</div>
 </div></div>
 
-<div id="pay-660" class="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>660 شدة - EGP 628.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
+<!-- 660 -->
+<div id="pay-660" class="modal"><div class="modal-box" style="background:#fff;padding:0">
+<div class="transfer">
+<div class="transfer-head">تحويل فلوس <a href="#page-store">✕</a></div>
+<div class="transfer-body">
+<label>المبلغ</label>
+<div class="transfer-input"><span>💰</span><input value="628.32" readonly><span>جنيه</span></div>
+<label>تحويل إلى</label>
+<div class="transfer-num"><span>👤</span><input value="01208398454" readonly><span>📞</span></div>
 <div class="pay-opt">
-<button type="button" onclick="payOrange(628)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="payVodafone(628)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="openApp('orange',628)" style="background:#FF7900;color:#fff">🟠 أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone',628)" style="background:#E60000;color:#fff">🔴 فودافون كاش</button>
+<button type="button" onclick="openApp('insta',628)" style="background:#000;color:#fff">💜 انستا باي</button>
 </div>
-<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="transfer-btn" onclick="goPay('orange',628)">تحويل - افتح التطبيق وحوّل</button>
 <button type="button" class="btn" onclick="sendWA('660 شدة','EGP 628.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+</div>
+</div>
 </div></div>
 
-<div id="pay-1800" class="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>1800 شدة - EGP 1,708.43</b><a href="#page-store" style="font-size:20px">✕</a></div>
+<!-- 1800 -->
+<div id="pay-1800" class="modal"><div class="modal-box" style="background:#fff;padding:0">
+<div class="transfer">
+<div class="transfer-head">تحويل فلوس <a href="#page-store">✕</a></div>
+<div class="transfer-body">
+<label>المبلغ</label>
+<div class="transfer-input"><span>💰</span><input value="1708.43" readonly><span>جنيه</span></div>
+<label>تحويل إلى</label>
+<div class="transfer-num"><span>👤</span><input value="01208398454" readonly><span>📞</span></div>
 <div class="pay-opt">
-<button type="button" onclick="payOrange(1708)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="payVodafone(1708)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="openApp('orange',1708)" style="background:#FF7900;color:#fff">🟠 أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone',1708)" style="background:#E60000;color:#fff">🔴 فودافون كاش</button>
+<button type="button" onclick="openApp('insta',1708)" style="background:#000;color:#fff">💜 انستا باي</button>
 </div>
-<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="transfer-btn" onclick="goPay('vodafone',1708)">تحويل - افتح التطبيق وحوّل</button>
 <button type="button" class="btn" onclick="sendWA('1800 شدة','EGP 1,708.43','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+</div>
+</div>
 </div></div>
 
-<div id="pay-3850" class="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>3850 شدة - EGP 3,178.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
+<!-- 3850 -->
+<div id="pay-3850" class="modal"><div class="modal-box" style="background:#fff;padding:0">
+<div class="transfer">
+<div class="transfer-head">تحويل فلوس <a href="#page-store">✕</a></div>
+<div class="transfer-body">
+<label>المبلغ</label>
+<div class="transfer-input"><span>💰</span><input value="3178.32" readonly><span>جنيه</span></div>
+<label>تحويل إلى</label>
+<div class="transfer-num"><span>👤</span><input value="01208398454" readonly><span>📞</span></div>
 <div class="pay-opt">
-<button type="button" onclick="payOrange(3178)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="payVodafone(3178)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="openApp('orange',3178)" style="background:#FF7900;color:#fff">🟠 أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone',3178)" style="background:#E60000;color:#fff">🔴 فودافون كاش</button>
+<button type="button" onclick="openApp('insta',3178)" style="background:#000;color:#fff">💜 انستا باي</button>
 </div>
-<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="transfer-btn" onclick="goPay('vodafone',3178)">تحويل - افتح التطبيق وحوّل</button>
 <button type="button" class="btn" onclick="sendWA('3850 شدة','EGP 3,178.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+</div>
+</div>
 </div></div>
 
-<div id="pay-8100" class="modal"><div class="modal-box">
-<div style="display:flex;justify-content:space-between;align-items:center"><b>8100 شدة - EGP 6,835.79</b><a href="#page-store" style="font-size:20px">✕</a></div>
+<!-- 8100 -->
+<div id="pay-8100" class="modal"><div class="modal-box" style="background:#fff;padding:0">
+<div class="transfer">
+<div class="transfer-head">تحويل فلوس <a href="#page-store">✕</a></div>
+<div class="transfer-body">
+<label>المبلغ</label>
+<div class="transfer-input"><span>💰</span><input value="6835.79" readonly><span>جنيه</span></div>
+<label>تحويل إلى</label>
+<div class="transfer-num"><span>👤</span><input value="01208398454" readonly><span>📞</span></div>
 <div class="pay-opt">
-<button type="button" onclick="payOrange(6836)" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
-<button type="button" onclick="payVodafone(6836)" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
-<button type="button" onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
+<button type="button" onclick="openApp('orange',6836)" style="background:#FF7900;color:#fff">🟠 أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone',6836)" style="background:#E60000;color:#fff">🔴 فودافون كاش</button>
+<button type="button" onclick="openApp('insta',6836)" style="background:#000;color:#fff">💜 انستا باي</button>
 </div>
-<div class="pay-num">📤 التحويل على: <b style="color:#f5c518">01208398454</b></div>
+<button type="button" class="transfer-btn" onclick="goPay('vodafone',6836)">تحويل - افتح التطبيق وحوّل</button>
 <button type="button" class="btn" onclick="sendWA('8100 شدة','EGP 6,835.79','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</button>
+</div>
+</div>
 </div></div>
 
 <div class="bottom">
@@ -186,27 +255,20 @@ a{color:#fff;text-decoration:none}
 </div>
 
 <script>
-// ===== الدفع على الرقم 01208398454 - من غير متجر خالص =====
-// فودافون: كود التحويل *9*7*الرقم*المبلغ# - بيفتح قايمة فودافون كاش على طول
-function payVodafone(amount){
-  try{ navigator.clipboard.writeText("01208398454"); }catch(e){}
-  window.location.href="tel:*9*7*01208398454*"+amount+"%23";
+// ===== افتح التطبيق الحقيقي على طول - من غير متجر - من غير أكواد =====
+// بننسخ الرقم والمبلغ - وبنفتح التطبيق بالـ package الصح - مفيش fallback للمتجر
+function openApp(type, amount){
+  var pkg="";
+  if(type==="orange") pkg="com.orange.myorange";
+  if(type==="vodafone") pkg="com.emeint.android.myservices";
+  if(type==="insta") pkg="com.egyptianbanks.instapay";
+  try{ navigator.clipboard.writeText("01208398454 - المبلغ: "+amount); }catch(e){}
+  // دي الطريقة الصح: افتح التطبيق بالـ package - لو منزل هيفتح - لو مش منزل مش هيروح المتجر
+  window.location.href="intent://#Intent;package="+pkg+";action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
 }
-// أورانج: كود التحويل *115*1*الرقم*المبلغ# - بيفتح قايمة أورانج كاش على طول
-function payOrange(amount){
-  try{ navigator.clipboard.writeText("01208398454"); }catch(e){}
-  window.location.href="tel:*115*1*01208398454*"+amount+"%23";
-}
-// انستا باي: افتح التطبيق بالـ package الصح - من غير fallback للمتجر
-function openInsta(){
-  window.location.href="intent://#Intent;package=com.egyptianbanks.instapay;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
-}
-function copyNum(){
-  try{ navigator.clipboard.writeText("01208398454"); alert("✅ اتنسخ الرقم: 01208398454"); }catch(e){ alert("الرقم: 01208398454"); }
-}
-// لو عايز تفتح أنا فودافون نفسه - بالـ package الصح
-function openVodafoneApp(){
-  window.location.href="intent://#Intent;package=com.emeint.android.myservices;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+function goPay(type, amount){
+  // زرار التحويل اللي في صورتك - بيفتح التطبيق
+  openApp(type, amount);
 }
 
 // ===== الدخول يفضل متسجل =====
@@ -244,50 +306,4 @@ function updateWheelUI(){
   var used=getSpinCount();var left=3-used;if(left<0)left=0;
   var btn=document.getElementById("spinBtn");
   document.getElementById("spinLeft").innerText="فاضلك: "+left+" لفات النهارده";
-  if(btn){if(left<=0){btn.disabled=true;btn.innerText="⛔ خلصت 3 لفات النهارده - جرب بكرة 🎡"}else if(!isSpinning){btn.disabled=false;btn.innerText="🎡 لف العجلة - فاضل "+left}}
-  var box=document.getElementById("myPrizesBox");var prizes=getPrizes();
-  if(box && prizes.length) box.innerHTML='<div style="background:#0f2a1a;border:1px solid #25D366;border-radius:12px;padding:10px;margin-top:10px;font-size:14px;color:#7CFC9A"><b>جوايزك النهارده:</b><br>'+prizes.map(function(p){return "• "+p}).join("<br>")+'</div>';
-}
-function spinWheel(){
-  if(isSpinning) return;
-  var used=getSpinCount();
-  if(used>=3){alert("⛔ خلصت 3 لفات النهارده - جرب بكرة 🎡");updateWheelUI();return}
-  isSpinning=true;
-  var btn=document.getElementById("spinBtn");btn.disabled=true;btn.innerText="جاري اللف... ⏳";
-  document.getElementById("wheel").style.transform="rotate("+(360*5+Math.floor(Math.random()*360))+"deg)";
-  setTimeout(function(){
-    var prizes=["خصم 3% 🎁","خصم 2% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 1% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 3% 🎁"];
-    var prize=prizes[Math.floor(Math.random()*prizes.length)];
-    var all=getPrizes();all.push(prize);
-    try{localStorage.setItem("hamo_wheel_date",todayKey());localStorage.setItem("hamo_wheel_count",used+1);localStorage.setItem("hamo_wheel_prizes",JSON.stringify(all));}catch(e){}
-    document.getElementById("wheelResult").innerText="🎉 كسبت: "+prize;
-    isSpinning=false;updateWheelUI();
-  },4100);
-}
-updateWheelUI();
-
-// ===== واتساب فيه 🆔 وكل بيانات المستخدم =====
-function getVal(id){var el=document.getElementById(id);return el?el.value.trim():""}
-function getSaved(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
-function sendWA(card,price,method){
-  var phone=getVal("loginPhone")||getSaved("hamo_phone");
-  var id=getVal("loginId")||getSaved("hamo_id");
-  var name=getVal("loginName")||getSaved("hamo_name");
-  var prizes=getPrizes().join(" | ");
-  var msg="أهلا HAMO 🔥%0A";
-  msg+="🆔 ID التسجيل: "+(id||"-")+"%0A";
-  msg+="📱 رقم الهاتف: "+(phone||"-")+"%0A";
-  msg+="👤 اسم اللاعب: "+(name||"-")+"%0A";
-  msg+="🎮 ID ببجي: "+(id||"-")+"%0A";
-  msg+="----------------%0A";
-  msg+="💳 الكارت اللي اختاره: "+card+"%0A";
-  msg+="💰 المبلغ اللي هيتحول: "+price+"%0A";
-  msg+="💸 طريقة الدفع: "+method+"%0A";
-  if(prizes) msg+="🎡 جوايز العجلة النهارده: "+prizes+"%0A";
-  msg+="📤 التحويل على: 01208398454%0A";
-  msg+="✅ حولت من التطبيق - أكد الشحن";
-  window.open("https://wa.me/201103160633?text="+msg,"_blank");
-}
-</script>
-</body>
-  </html>
+  if(btn){if(left<=0){btn.disabled=true;btn.innerText="⛔ خلصت 
