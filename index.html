@@ -14,23 +14,22 @@ a{color:#fff;text-decoration:none}
 .login-btn{background:#f5c518;color:#000;padding:11px 14px;border-radius:12px;font-weight:900;font-size:14px;display:inline-block}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:12px;white-space:nowrap}
 .cats a{border:1px solid #2a2a4a;border-radius:20px;padding:9px 16px;background:#1a1a2e;color:#ccc;font-weight:900;white-space:nowrap;display:inline-block}
-.sec{padding:0 14px;text-align:right}.sec h3{margin:12px 0 4px;font-size:18px}.sec p{color:#888;font-size:12px;margin:0 0 8px}
+.sec{padding:0 14px;text-align:right}.sec h3{margin:12px 0 4px;font-size:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
 .card2{background:#1e1e32;border:1px solid #2a2a4a;border-radius:18px;overflow:hidden;text-align:center;position:relative}
 .card2.hot{border:2px solid #f5c518}
 .card2 .img{height:105px;display:flex;align-items:center;justify-content:center;font-size:58px;color:#fff}
 .c1 .img{background:linear-gradient(135deg,#ff9d00,#ff5e00)}.c2 .img{background:linear-gradient(135deg,#38b6ff,#0077ff)}.c3 .img{background:linear-gradient(135deg,#ffd700,#ffaa00)}.c4 .img{background:linear-gradient(135deg,#a855f7,#4c1d95)}.c5 .img{background:linear-gradient(135deg,#ff5e8a,#ff2d55)}.c6 .img{background:linear-gradient(135deg,#2dd4a8,#00a86b)}
-.card2 b{display:block;margin:10px 0 2px;font-size:16px}.card2 .price{color:#f5c518;font-weight:900;font-size:17px}.card2 .after{font-size:12px;color:#25D366;font-weight:900;min-height:16px}.card2 .profit{font-size:11px;color:#888}
+.card2 b{display:block;margin:10px 0 2px;font-size:16px}.card2 .price{color:#f5c518;font-weight:900;font-size:20px;margin-bottom:10px}
 .card2 .buy{background:#f5c518;color:#000;display:block;margin:6px 8px 10px;padding:12px;border-radius:12px;font-weight:900}
 .badge{position:absolute;top:8px;left:8px;background:#f5c518;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px}
 .card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:18px;padding:16px;margin:14px;text-align:center}
 .card input{width:100%;padding:13px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;text-align:center;margin-top:9px;font-size:16px;outline:none}
-.btn{width:100%;padding:14px;border-radius:12px;font-weight:900;margin-top:9px;font-size:16px;display:block;cursor:pointer}
+.btn{width:100%;padding:14px;border-radius:12px;font-weight:900;margin-top:9px;font-size:16px;display:block;cursor:pointer;border:0}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;border-top:1px solid #2a2a4a;padding:10px 0;z-index:20}
 .bottom a{flex:1;font-size:12px;color:#888;line-height:1.4}.bottom a i{display:block;font-size:20px}
 .pay{border:1px solid #2a2a4a;border-radius:12px;padding:12px;margin-top:8px;line-height:2}.pay b{display:block;font-size:19px;direction:ltr;color:#f5c518}
 .small{color:#888;font-size:12px;line-height:1.7}
-.prize-active{background:#0f2a1a;border:1px solid #25D366;border-radius:12px;padding:10px;margin:10px 14px;font-size:14px;color:#7CFC9A}
 .login-big{background:#1a1a2e;border:2px solid #f5c518;border-radius:22px;padding:22px;margin:20px 14px}
 .login-big input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;text-align:center;margin-top:10px;font-size:16px;outline:none}
 .wheel-box{background:linear-gradient(180deg,#2a1a00,#1a1a2e);border:2px solid #f5c518;border-radius:22px;padding:18px;margin:14px}
@@ -41,16 +40,14 @@ a{color:#fff;text-decoration:none}
 .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:32px;z-index:10}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .modal:target{display:flex}
-.modal-box{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;text-align:center;max-height:90vh;overflow:auto}
+.modal-box{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;text-align:center;max-height:92vh;overflow:auto}
 .pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt a{flex:1;padding:14px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;display:block}
-/* ===== السر هنا: الدخول من غير جافاسكربت خالص ===== */
 #login-check{display:none}
 #page-store{display:none}
 #login-check:checked ~ #page-store{display:block}
 #login-check:checked ~ #page-login{display:none}
 #login-check:checked ~ #page-account{display:block}
 #page-account{display:none}
-/* العجلة بتلف من غير جافاسكربت */
 #spin-check{display:none}
 #spin-check:checked ~ #page-store .wheel-outer{animation:spin 4s cubic-bezier(.17,.67,.21,1) forwards}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(1800deg)}}
@@ -67,25 +64,22 @@ a{color:#fff;text-decoration:none}
 </div>
 </div>
 
-<!-- ده الزرار السحري - مخفي - هو اللي بيفتح المتجر -->
 <input type="checkbox" id="login-check">
 <input type="checkbox" id="spin-check">
 
-<!-- 1- الدخول الأول - ظاهر بس في الأول -->
+<!-- 1- الدخول الأول -->
 <div id="page-login">
 <div class="login-big">
 <h2 style="margin:0">👋 أهلا بيك في HAMO STORE</h2>
 <p class="small">سجل الأول برقمك و ID ببجي - بعدها هتدخل على البطاقات وعجلة الحظ</p>
-<input placeholder="📱 رقم الهاتف - 011...">
-<input placeholder="🎮 ID ببجي">
-<input placeholder="👤 اسمك في اللعبة (اختياري)">
-<!-- ده مش button ولا onclick - ده label - دوس عليه هيفتح المتجر على طول حتى لو الجافاسكربت مقفول -->
+<input id="loginPhone" placeholder="📱 رقم الهاتف - 011...">
+<input id="loginId" placeholder="🆔 ID ببجي - ID التسجيل">
+<input id="loginName" placeholder="👤 اسمك في اللعبة">
 <label for="login-check" class="btn" style="background:#25D366;color:#fff;cursor:pointer">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</label>
-<p class="small">الزرار ده من غير جافاسكربت - لازم يشتغل</p>
 </div>
 </div>
 
-<!-- 2- البطاقات + العجلة - مخفيين لحد ما تدوس دخول -->
+<!-- 2- البطاقات + العجلة -->
 <div id="page-store">
 <div class="cats">
 <a href="#page-store">الكل</a>
@@ -93,20 +87,19 @@ a{color:#fff;text-decoration:none}
 <a href="#wheel-box">مسابقات</a>
 <a href="#page-account">حسابي</a>
 </div>
-<div class="sec"><h3>شحن الشدات - PUBG 🔥</h3><p>الأسعار شاملة مكسب 12% على كل بطاقة</p></div>
-<div class="prize-active">✅ مكسب 12% على كل بطاقة - ومكسب العجلة بيعوّض في البطاقات - مرة واحدة - ليوم واحد بس</div>
+<div class="sec"><h3>🔥 PUBG - شحن الشدات</h3></div>
 <div class="grid">
-<div class="card2 c1"><div class="img">🔥</div><b>60 شدة</b><div class="price">EGP 62.26</div><div class="profit">مكسب 12% = EGP 6.67</div><div class="after">مع العجلة (خصم 3%): 61 شدة - EGP 60.39</div><a class="buy" href="#pay-60">اشتري وادفع</a></div>
-<div class="card2 c2 hot"><span class="badge">الأكثر مبيعا 🔥</span><div class="img">💎</div><b>325 شدة</b><div class="price">EGP 313.84</div><div class="profit">مكسب 12% = EGP 33.63</div><div class="after">مع العجلة: 326 شدة - EGP 304.42</div><a class="buy" href="#pay-325">اشتري وادفع</a></div>
-<div class="card2 c3"><div class="img">👑</div><b>660 شدة</b><div class="price">EGP 628.32</div><div class="profit">مكسب 12% = EGP 67.32</div><div class="after">مع العجلة: 661 شدة - EGP 609.47</div><a class="buy" href="#pay-660">اشتري وادفع</a></div>
-<div class="card2 c4"><div class="img">🚀</div><b>1800 شدة</b><div class="price">EGP 1,708.43</div><div class="profit">مكسب 12% = EGP 183.05</div><div class="after">مع العجلة: 1801 شدة - EGP 1,657.17</div><a class="buy" href="#pay-1800">اشتري وادفع</a></div>
-<div class="card2 c5"><div class="img">⭐</div><b>3850 شدة</b><div class="price">EGP 3,178.32</div><div class="profit">مكسب 12% = EGP 340.53</div><div class="after">مع العجلة: 3851 شدة - EGP 3,082.98</div><a class="buy" href="#pay-3850">اشتري وادفع</a></div>
-<div class="card2 c6"><div class="img">🏆</div><b>8100 شدة</b><div class="price">EGP 6,835.79</div><div class="profit">مكسب 12% = EGP 732.41</div><div class="after">مع العجلة: 8101 شدة - EGP 6,630.71</div><a class="buy" href="#pay-8100">اشتري وادفع</a></div>
+<div class="card2 c1"><div class="img">🔥</div><b>60 شدة</b><div class="price">EGP 62.26</div><a class="buy" href="#pay-60">اشتري وادفع</a></div>
+<div class="card2 c2 hot"><span class="badge">الأكثر مبيعا 🔥</span><div class="img">💎</div><b>325 شدة</b><div class="price">EGP 313.84</div><a class="buy" href="#pay-325">اشتري وادفع</a></div>
+<div class="card2 c3"><div class="img">👑</div><b>660 شدة</b><div class="price">EGP 628.32</div><a class="buy" href="#pay-660">اشتري وادفع</a></div>
+<div class="card2 c4"><div class="img">🚀</div><b>1800 شدة</b><div class="price">EGP 1,708.43</div><a class="buy" href="#pay-1800">اشتري وادفع</a></div>
+<div class="card2 c5"><div class="img">⭐</div><b>3850 شدة</b><div class="price">EGP 3,178.32</div><a class="buy" href="#pay-3850">اشتري وادفع</a></div>
+<div class="card2 c6"><div class="img">🏆</div><b>8100 شدة</b><div class="price">EGP 6,835.79</div><a class="buy" href="#pay-8100">اشتري وادفع</a></div>
 </div>
 
 <div class="wheel-box" id="wheel-box">
 <h3 style="margin:0">🎡 عجلة الحظ - لف واكسب</h3>
-<p class="small">3 لفات بس كل يوم - الجوايز: خصم 3% / 2% / 1% / 1 شدة / 1 شدة / حظ أوفر - المكسب بيعوّض في البطاقات - ليوم واحد بس</p>
+<p class="small">3 لفات بس كل يوم</p>
 <div class="wheel-wrap"><div class="pointer">⬇️</div>
 <div class="wheel-outer">
 <div class="wheel-label" style="transform:rotate(22deg) translate(68px,-8px)">🎁 خصم 3%</div>
@@ -119,85 +112,99 @@ a{color:#fff;text-decoration:none}
 <div class="wheel-label" style="transform:rotate(337deg) translate(68px,-8px)">🎁 خصم 3%</div>
 </div><div class="wheel-center">🎁</div></div>
 <label for="spin-check" class="spin-btn">🎡 لف العجلة - دوس هنا</label>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20عايز%20اطلب%20بالجايزة" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</a>
+<button type="button" class="btn" onclick="sendWA('عجلة الحظ','0','عجلة الحظ')" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</button>
 </div>
 
 <div class="card">
 <h3>🎮 بيانات الشحن</h3>
-<input placeholder="ID ببجي">
-<input placeholder="اسمك في اللعبة">
+<input id="pubgId" placeholder="🆔 ID ببجي">
+<input id="playerName" placeholder="👤 اسمك في اللعبة">
 <div class="pay">فودافون كاش للتحويل:<b>01208398454</b>واتساب للطلبات:<b>01103160633</b></div>
 </div>
 </div>
 
 <div id="page-account" class="card">
 <h3>👤 حسابي</h3>
-<input placeholder="رقمك">
-<input placeholder="ID ببجي">
-<input placeholder="اسمك في اللعبة">
+<input placeholder="📱 رقمك">
+<input placeholder="🆔 ID ببجي">
+<input placeholder="👤 اسمك في اللعبة">
 <a class="btn" href="#page-store" style="background:#25D366;color:#fff">📱 ارجع للبطاقات</a>
 <label for="login-check" class="btn" style="background:#333;color:#fff;cursor:pointer">تسجيل خروج - ارجع للدخول</label>
 </div>
 
-<!-- مودالات الدفع -->
+<!-- مودالات الدفع - الدفع من التطبيق -->
+<!-- 60 -->
 <div id="pay-60" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>60 شدة - EGP 62.26</b><a href="#page-store" style="font-size:20px">✕</a></div>
+<p class="small">اختار طريقة الدفع - هيفتح التطبيق على طول</p>
 <div class="pay-opt">
-<a href="tel:*115*1*01208398454*62%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>My Orange</small></a>
-<a href="tel:*9*7*01208398454*62%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="https://ipn.eg/" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح أنا فودافون</small></a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح InstaPay</small></a>
 </div>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20🔥%20عايز%2060%20شدة%20-%20السعر%20EGP%2062.26%20(شامل%20مكسب%2012%25)%20-%20حولت%20على%2001208398454" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</a>
+<p class="small">لو التطبيق مفتحش - دوس هنا:</p>
+<div class="pay-opt">
+<a href="https://play.google.com/store/apps/details?id=com.orange.myorange" style="background:#333">My Orange</a>
+<a href="https://play.google.com/store/apps/details?id=com.vodafone.cash" style="background:#333">فودافون كاش</a>
+<a href="https://play.google.com/store/apps/details?id=eg.com.instapay" style="background:#333">InstaPay</a>
+</div>
+<button type="button" class="btn" onclick="sendWA('60 شدة','EGP 62.26','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+<p class="small">الرسالة هتتبعت فيها 🆔 بتاعك وكل بياناتك</p>
 </div></div>
 
+<!-- 325 -->
 <div id="pay-325" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>325 شدة - EGP 313.84</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="tel:*115*1*01208398454*314%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="tel:*9*7*01208398454*314%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="https://ipn.eg/" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح أنا فودافون</small></a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20🔥%20عايز%20325%20شدة%20-%20السعر%20EGP%20313.84%20-%20حولت%20على%2001208398454" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</a>
+<button type="button" class="btn" onclick="sendWA('325 شدة','EGP 313.84','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
+<!-- 660 -->
 <div id="pay-660" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>660 شدة - EGP 628.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="tel:*115*1*01208398454*628%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="tel:*9*7*01208398454*628%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="https://ipn.eg/" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20🔥%20عايز%20660%20شدة%20-%20السعر%20EGP%20628.32%20-%20حولت%20على%2001208398454" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</a>
+<button type="button" class="btn" onclick="sendWA('660 شدة','EGP 628.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
+<!-- 1800 -->
 <div id="pay-1800" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>1800 شدة - EGP 1,708.43</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="tel:*115*1*01208398454*1708%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="tel:*9*7*01208398454*1708%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="https://ipn.eg/" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20🔥%20عايز%201800%20شدة%20-%20السعر%20EGP%201708.43%20-%20حولت%20على%2001208398454" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</a>
+<button type="button" class="btn" onclick="sendWA('1800 شدة','EGP 1,708.43','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
+<!-- 3850 -->
 <div id="pay-3850" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>3850 شدة - EGP 3,178.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="tel:*115*1*01208398454*3178%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="tel:*9*7*01208398454*3178%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="https://ipn.eg/" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20🔥%20عايز%203850%20شدة%20-%20السعر%20EGP%203178.32%20-%20حولت%20على%2001208398454" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</a>
+<button type="button" class="btn" onclick="sendWA('3850 شدة','EGP 3,178.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
+<!-- 8100 -->
 <div id="pay-8100" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>8100 شدة - EGP 6,835.79</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="tel:*115*1*01208398454*6836%23" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="tel:*9*7*01208398454*6836%23" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="https://ipn.eg/" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
-<a class="btn" href="https://wa.me/201103160633?text=أهلا%20HAMO%20🔥%20عايز%208100%20شدة%20-%20السعر%20EGP%206835.79%20-%20حولت%20على%2001208398454" style="background:#25D366;color:#fff">✅ حولت - أكد على واتساب 📲</a>
+<button type="button" class="btn" onclick="sendWA('8100 شدة','EGP 6,835.79','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
 <div class="bottom">
@@ -207,5 +214,27 @@ a{color:#fff;text-decoration:none}
 <a href="#page-account"> <i>👤</i> الحساب </a>
 </div>
 
+<script>
+// دي بس عشان رسالة الواتساب - الدخول والبطاقات شغالين من غيرها
+function getVal(id){var el=document.getElementById(id);return el?el.value.trim():""}
+function sendWA(card,price,method){
+  var phone=getVal("loginPhone")||getVal("pubgId");
+  var id=getVal("loginId")||getVal("pubgId");
+  var name=getVal("loginName")||getVal("playerName");
+  var pubg=getVal("pubgId")||id;
+  var msg="أهلا HAMO 🔥%0A";
+  msg+="🆔 ID التسجيل: "+(id||"-")+"%0A";
+  msg+="📱 رقم الهاتف: "+(phone||"-")+"%0A";
+  msg+="👤 اسم اللاعب: "+(name||"-")+"%0A";
+  msg+="🎮 ID ببجي: "+(pubg||"-")+"%0A";
+  msg+="----------------%0A";
+  msg+="💳 الكارت اللي اختاره: "+card+"%0A";
+  msg+="💰 المبلغ اللي هيتحول: "+price+"%0A";
+  msg+="💸 طريقة الدفع: "+method+"%0A";
+  msg+="📤 التحويل على: 01208398454%0A";
+  msg+="✅ حولت من التطبيق - أكد الشحن";
+  window.open("https://wa.me/201103160633?text="+msg,"_blank");
+}
+</script>
 </body>
-</html>
+  </html>
