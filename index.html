@@ -24,30 +24,28 @@ a{color:#fff;text-decoration:none}
 .card2 .buy{background:#f5c518;color:#000;display:block;margin:6px 8px 10px;padding:12px;border-radius:12px;font-weight:900}
 .badge{position:absolute;top:8px;left:8px;background:#f5c518;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px}
 .btn{width:100%;padding:14px;border-radius:12px;font-weight:900;margin-top:9px;font-size:16px;display:block;cursor:pointer;border:0}
+.btn:disabled{opacity:.5}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;border-top:1px solid #2a2a4a;padding:10px 0;z-index:20}
 .bottom a{flex:1;font-size:12px;color:#888;line-height:1.4}.bottom a i{display:block;font-size:20px}
-.pay{border:1px solid #2a2a4a;border-radius:12px;padding:12px;margin-top:8px;line-height:2}.pay b{display:block;font-size:19px;direction:ltr;color:#f5c518}
 .small{color:#888;font-size:12px;line-height:1.7}
 .login-big{background:#1a1a2e;border:2px solid #f5c518;border-radius:22px;padding:22px;margin:20px 14px}
 .login-big input{width:100%;padding:14px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;text-align:center;margin-top:10px;font-size:16px;outline:none}
 .wheel-box{background:linear-gradient(180deg,#2a1a00,#1a1a2e);border:2px solid #f5c518;border-radius:22px;padding:18px;margin:14px}
 .wheel-wrap{position:relative;width:260px;height:260px;margin:16px auto}
-.wheel-outer{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c518 0 45deg,#ff6b00 45deg 90deg,#25D366 90deg 135deg,#1877F2 135deg 180deg,#e91e63 180deg 225deg,#9c27b0 225deg 270deg,#00bcd4 270deg 315deg,#333 315deg 360deg);border:6px solid #fff;box-shadow:0 0 0 6px #f5c518}
+.wheel-outer{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c518 0 45deg,#ff6b00 45deg 90deg,#25D366 90deg 135deg,#1877F2 135deg 180deg,#e91e63 180deg 225deg,#9c27b0 225deg 270deg,#00bcd4 270deg 315deg,#333 315deg 360deg);border:6px solid #fff;box-shadow:0 0 0 6px #f5c518;transition:transform 4s cubic-bezier(.17,.67,.21,1)}
 .wheel-label{position:absolute;top:50%;left:50%;width:110px;text-align:center;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000;transform-origin:0 0;pointer-events:none}
 .wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:5;border:4px solid #f5c518}
 .pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:32px;z-index:10}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:100}
 .modal:target{display:flex}
 .modal-box{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;text-align:center;max-height:92vh;overflow:auto}
-.pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt a{flex:1;padding:14px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;display:block}
+.pay-opt{display:flex;gap:10px;margin-top:12px}.pay-opt button{flex:1;padding:14px 6px;border-radius:14px;font-weight:900;font-size:13px;line-height:1.5;border:0;cursor:pointer}
 #login-check{display:none}
 #page-store{display:none}
 #login-check:checked ~ #page-store{display:block}
 #login-check:checked ~ #page-login{display:none}
-#spin-check{display:none}
-#spin-check:checked ~ #page-store .wheel-outer{animation:spin 4s cubic-bezier(.17,.67,.21,1) forwards}
-@keyframes spin{from{transform:rotate(0)}to{transform:rotate(1800deg)}}
-.spin-btn{background:#f5c518;color:#000;display:block;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+.spin-btn{background:#f5c518;color:#000;display:block;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer;border:0;width:100%}
+.spin-btn:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -61,9 +59,7 @@ a{color:#fff;text-decoration:none}
 </div>
 
 <input type="checkbox" id="login-check">
-<input type="checkbox" id="spin-check">
 
-<!-- 1- الدخول الأول -->
 <div id="page-login">
 <div class="login-big">
 <h2 style="margin:0">👋 أهلا بيك في HAMO STORE</h2>
@@ -72,11 +68,9 @@ a{color:#fff;text-decoration:none}
 <input id="loginId" placeholder="🆔 ID ببجي - ID التسجيل">
 <input id="loginName" placeholder="👤 اسمك في اللعبة">
 <label for="login-check" class="btn" onclick="saveLogin()" style="background:#25D366;color:#fff;cursor:pointer">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</label>
-<p class="small">بعد ما تسجل مرة - لو قفلت وفتحت تاني هتدخل على طول</p>
 </div>
 </div>
 
-<!-- 2- البطاقات + العجلة - مفيش حاجة تحتهم -->
 <div id="page-store">
 <div class="cats">
 <a href="#page-store">الكل</a>
@@ -95,9 +89,9 @@ a{color:#fff;text-decoration:none}
 
 <div class="wheel-box" id="wheel-box">
 <h3 style="margin:0">🎡 عجلة الحظ - لف واكسب</h3>
-<p class="small">3 لفات بس كل يوم</p>
+<p class="small">ليك 3 لفات بس كل يوم</p>
 <div class="wheel-wrap"><div class="pointer">⬇️</div>
-<div class="wheel-outer">
+<div id="wheel" class="wheel-outer">
 <div class="wheel-label" style="transform:rotate(22deg) translate(68px,-8px)">🎁 خصم 3%</div>
 <div class="wheel-label" style="transform:rotate(67deg) translate(68px,-8px)">🎁 خصم 2%</div>
 <div class="wheel-label" style="transform:rotate(112deg) translate(68px,-8px)">✨ 1 شدة</div>
@@ -107,31 +101,33 @@ a{color:#fff;text-decoration:none}
 <div class="wheel-label" style="transform:rotate(292deg) translate(68px,-8px)">😅 حظ أوفر</div>
 <div class="wheel-label" style="transform:rotate(337deg) translate(68px,-8px)">🎁 خصم 3%</div>
 </div><div class="wheel-center">🎁</div></div>
-<label for="spin-check" class="spin-btn">🎡 لف العجلة - دوس هنا</label>
+<p id="wheelResult" style="color:#f5c518;font-weight:900;min-height:20px"></p>
+<p id="spinLeft" style="font-weight:900">فاضلك: 3 لفات النهارده</p>
+<button type="button" class="spin-btn" onclick="spinWheel()" id="spinBtn">🎡 لف العجلة - فاضل 3</button>
 <button type="button" class="btn" onclick="sendWA('عجلة الحظ','0','عجلة الحظ')" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</button>
+<div id="myPrizesBox"></div>
 </div>
-<!-- مفيش حاجة تحت العجلة خالص -->
 </div>
 
-<!-- مودالات الدفع - الدفع من التطبيق -->
+<!-- مودالات الدفع - بيفتح التطبيق على طول - مش المتجر -->
 <div id="pay-60" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>60 شدة - EGP 62.26</b><a href="#page-store" style="font-size:20px">✕</a></div>
-<p class="small">اختار طريقة الدفع - هيفتح التطبيق على طول</p>
+<p class="small">اختار طريقة الدفع - هيفتح التطبيق على طول - مش المتجر</p>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح أنا فودافون</small></a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></button>
+<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح فودافون كاش</small></button>
+<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح InstaPay</small></button>
 </div>
 <button type="button" class="btn" onclick="sendWA('60 شدة','EGP 62.26','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
-<p class="small">الرسالة هتتبعت فيها 🆔 بتاعك وكل بياناتك</p>
+<p class="small">حول على: <b style="color:#f5c518">01208398454</b> من جوه التطبيق</p>
 </div></div>
 
 <div id="pay-325" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>325 شدة - EGP 313.84</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
 <button type="button" class="btn" onclick="sendWA('325 شدة','EGP 313.84','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
@@ -139,9 +135,9 @@ a{color:#fff;text-decoration:none}
 <div id="pay-660" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>660 شدة - EGP 628.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
 <button type="button" class="btn" onclick="sendWA('660 شدة','EGP 628.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
@@ -149,9 +145,9 @@ a{color:#fff;text-decoration:none}
 <div id="pay-1800" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>1800 شدة - EGP 1,708.43</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
 <button type="button" class="btn" onclick="sendWA('1800 شدة','EGP 1,708.43','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
@@ -159,9 +155,9 @@ a{color:#fff;text-decoration:none}
 <div id="pay-3850" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>3850 شدة - EGP 3,178.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
 <button type="button" class="btn" onclick="sendWA('3850 شدة','EGP 3,178.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
@@ -169,9 +165,9 @@ a{color:#fff;text-decoration:none}
 <div id="pay-8100" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>8100 شدة - EGP 6,835.79</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
+<button type="button" onclick="openApp('orange')" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button type="button" onclick="openApp('vodafone')" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button type="button" onclick="openApp('insta')" style="background:#fff;color:#111">💜<br>انستا باي</button>
 </div>
 <button type="button" class="btn" onclick="sendWA('8100 شدة','EGP 6,835.79','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
@@ -184,7 +180,35 @@ a{color:#fff;text-decoration:none}
 </div>
 
 <script>
-// حفظ الدخول علطول - لو سجل مرة يفضل متسجل
+// ===== افتح التطبيق على طول - من غير ما يروح المتجر =====
+function openApp(type){
+  var pkg="", scheme="";
+  if(type==="orange"){ pkg="com.orange.myorange"; scheme="myorange://"; }
+  if(type==="vodafone"){ pkg="com.vodafone.cash"; scheme="vodafonecash://"; }
+  if(type==="insta"){ pkg="eg.com.instapay"; scheme="instapay://"; }
+
+  // 1- حاول تفتح بالـ scheme بتاع التطبيق
+  var iframe=document.createElement("iframe");
+  iframe.style.display="none";
+  iframe.src=scheme;
+  document.body.appendChild(iframe);
+  setTimeout(function(){ try{document.body.removeChild(iframe)}catch(e){} },800);
+
+  // 2- حاول تفتح بالـ package - من غير fallback للمتجر
+  // ده اللي بيفتح التطبيق لو منزل - ومش بيوديك المتجر
+  setTimeout(function(){
+    window.location.href="intent://#Intent;package="+pkg+";action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+  },300);
+
+  // 3- لو فودافون كاش مش منزل - جرب أنا فودافون
+  if(type==="vodafone"){
+    setTimeout(function(){
+      window.location.href="intent://#Intent;package=com.vodafone.android.myvodafone;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+    },900);
+  }
+}
+
+// ===== الدخول يفضل متسجل =====
 function saveLogin(){
   try{
     var phone=document.getElementById("loginPhone").value.trim();
@@ -201,24 +225,54 @@ function doLogout(){
   document.getElementById("login-check").checked=false;
   document.getElementById("page-login").scrollIntoView();
 }
-// أول ما الصفحة تفتح - لو متسجل قبل كده ادخل على طول
 try{
   if(localStorage.getItem("hamo_logged")==="yes"){
     document.getElementById("login-check").checked=true;
-    var p=localStorage.getItem("hamo_phone")||"";
-    var i=localStorage.getItem("hamo_id")||"";
-    var n=localStorage.getItem("hamo_name")||"";
-    if(document.getElementById("loginPhone")) document.getElementById("loginPhone").value=p;
-    if(document.getElementById("loginId")) document.getElementById("loginId").value=i;
-    if(document.getElementById("loginName")) document.getElementById("loginName").value=n;
+    document.getElementById("loginPhone").value=localStorage.getItem("hamo_phone")||"";
+    document.getElementById("loginId").value=localStorage.getItem("hamo_id")||"";
+    document.getElementById("loginName").value=localStorage.getItem("hamo_name")||"";
   }
 }catch(e){}
+
+// ===== عجلة 3 بس كل يوم =====
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function getSpinCount(){try{if(localStorage.getItem("hamo_wheel_date")!==todayKey())return 0;return parseInt(localStorage.getItem("hamo_wheel_count")||"0")||0}catch(e){return 0}}
+function getPrizes(){try{if(localStorage.getItem("hamo_wheel_date")!==todayKey())return [];return JSON.parse(localStorage.getItem("hamo_wheel_prizes")||"[]")}catch(e){return []}}
+var isSpinning=false;
+function updateWheelUI(){
+  var used=getSpinCount();var left=3-used;if(left<0)left=0;
+  var btn=document.getElementById("spinBtn");
+  document.getElementById("spinLeft").innerText="فاضلك: "+left+" لفات النهارده";
+  if(btn){if(left<=0){btn.disabled=true;btn.innerText="⛔ خلصت 3 لفات النهارده - جرب بكرة 🎡"}else if(!isSpinning){btn.disabled=false;btn.innerText="🎡 لف العجلة - فاضل "+left}}
+  var box=document.getElementById("myPrizesBox");var prizes=getPrizes();
+  if(box && prizes.length) box.innerHTML='<div style="background:#0f2a1a;border:1px solid #25D366;border-radius:12px;padding:10px;margin-top:10px;font-size:14px;color:#7CFC9A"><b>جوايزك النهارده:</b><br>'+prizes.map(function(p){return "• "+p}).join("<br>")+'</div>';
+}
+function spinWheel(){
+  if(isSpinning) return;
+  var used=getSpinCount();
+  if(used>=3){alert("⛔ خلصت 3 لفات النهارده - جرب بكرة 🎡");updateWheelUI();return}
+  isSpinning=true;
+  var btn=document.getElementById("spinBtn");btn.disabled=true;btn.innerText="جاري اللف... ⏳";
+  document.getElementById("wheel").style.transform="rotate("+(360*5+Math.floor(Math.random()*360))+"deg)";
+  setTimeout(function(){
+    var prizes=["خصم 3% 🎁","خصم 2% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 1% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 3% 🎁"];
+    var prize=prizes[Math.floor(Math.random()*prizes.length)];
+    var all=getPrizes();all.push(prize);
+    try{localStorage.setItem("hamo_wheel_date",todayKey());localStorage.setItem("hamo_wheel_count",used+1);localStorage.setItem("hamo_wheel_prizes",JSON.stringify(all));}catch(e){}
+    document.getElementById("wheelResult").innerText="🎉 كسبت: "+prize;
+    isSpinning=false;updateWheelUI();
+  },4100);
+}
+updateWheelUI();
+
+// ===== واتساب فيه 🆔 وكل بيانات المستخدم =====
 function getVal(id){var el=document.getElementById(id);return el?el.value.trim():""}
 function getSaved(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function sendWA(card,price,method){
   var phone=getVal("loginPhone")||getSaved("hamo_phone");
   var id=getVal("loginId")||getSaved("hamo_id");
   var name=getVal("loginName")||getSaved("hamo_name");
+  var prizes=getPrizes().join(" | ");
   var msg="أهلا HAMO 🔥%0A";
   msg+="🆔 ID التسجيل: "+(id||"-")+"%0A";
   msg+="📱 رقم الهاتف: "+(phone||"-")+"%0A";
@@ -228,6 +282,7 @@ function sendWA(card,price,method){
   msg+="💳 الكارت اللي اختاره: "+card+"%0A";
   msg+="💰 المبلغ اللي هيتحول: "+price+"%0A";
   msg+="💸 طريقة الدفع: "+method+"%0A";
+  if(prizes) msg+="🎡 جوايز العجلة النهارده: "+prizes+"%0A";
   msg+="📤 التحويل على: 01208398454%0A";
   msg+="✅ حولت من التطبيق - أكد الشحن";
   window.open("https://wa.me/201103160633?text="+msg,"_blank");
