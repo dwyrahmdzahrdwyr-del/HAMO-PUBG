@@ -23,8 +23,6 @@ a{color:#fff;text-decoration:none}
 .card2 b{display:block;margin:10px 0 2px;font-size:16px}.card2 .price{color:#f5c518;font-weight:900;font-size:20px;margin-bottom:10px}
 .card2 .buy{background:#f5c518;color:#000;display:block;margin:6px 8px 10px;padding:12px;border-radius:12px;font-weight:900}
 .badge{position:absolute;top:8px;left:8px;background:#f5c518;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px}
-.card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:18px;padding:16px;margin:14px;text-align:center}
-.card input{width:100%;padding:13px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;text-align:center;margin-top:9px;font-size:16px;outline:none}
 .btn{width:100%;padding:14px;border-radius:12px;font-weight:900;margin-top:9px;font-size:16px;display:block;cursor:pointer;border:0}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;border-top:1px solid #2a2a4a;padding:10px 0;z-index:20}
 .bottom a{flex:1;font-size:12px;color:#888;line-height:1.4}.bottom a i{display:block;font-size:20px}
@@ -46,8 +44,6 @@ a{color:#fff;text-decoration:none}
 #page-store{display:none}
 #login-check:checked ~ #page-store{display:block}
 #login-check:checked ~ #page-login{display:none}
-#login-check:checked ~ #page-account{display:block}
-#page-account{display:none}
 #spin-check{display:none}
 #spin-check:checked ~ #page-store .wheel-outer{animation:spin 4s cubic-bezier(.17,.67,.21,1) forwards}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(1800deg)}}
@@ -60,7 +56,7 @@ a{color:#fff;text-decoration:none}
 <div class="top1">
 <div class="logo">HAMO <span>STORE</span> 🎮</div>
 <label for="login-check" class="login-btn" style="cursor:pointer">دخول / تسجيل 🔑</label>
-<div class="icons"><a href="#page-store">🛒</a><span>🔔</span></div>
+<button type="button" onclick="doLogout()" style="background:#333;color:#fff;border:0;padding:8px 10px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer">خروج</button>
 </div>
 </div>
 
@@ -71,21 +67,21 @@ a{color:#fff;text-decoration:none}
 <div id="page-login">
 <div class="login-big">
 <h2 style="margin:0">👋 أهلا بيك في HAMO STORE</h2>
-<p class="small">سجل الأول برقمك و ID ببجي - بعدها هتدخل على البطاقات وعجلة الحظ</p>
+<p class="small">سجل مرة واحدة - هتفضل متسجل علطول</p>
 <input id="loginPhone" placeholder="📱 رقم الهاتف - 011...">
 <input id="loginId" placeholder="🆔 ID ببجي - ID التسجيل">
 <input id="loginName" placeholder="👤 اسمك في اللعبة">
-<label for="login-check" class="btn" style="background:#25D366;color:#fff;cursor:pointer">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</label>
+<label for="login-check" class="btn" onclick="saveLogin()" style="background:#25D366;color:#fff;cursor:pointer">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</label>
+<p class="small">بعد ما تسجل مرة - لو قفلت وفتحت تاني هتدخل على طول</p>
 </div>
 </div>
 
-<!-- 2- البطاقات + العجلة -->
+<!-- 2- البطاقات + العجلة - مفيش حاجة تحتهم -->
 <div id="page-store">
 <div class="cats">
 <a href="#page-store">الكل</a>
 <a href="#page-store">متجر</a>
 <a href="#wheel-box">مسابقات</a>
-<a href="#page-account">حسابي</a>
 </div>
 <div class="sec"><h3>🔥 PUBG - شحن الشدات</h3></div>
 <div class="grid">
@@ -114,56 +110,32 @@ a{color:#fff;text-decoration:none}
 <label for="spin-check" class="spin-btn">🎡 لف العجلة - دوس هنا</label>
 <button type="button" class="btn" onclick="sendWA('عجلة الحظ','0','عجلة الحظ')" style="background:#25D366;color:#fff">اطلب بالجايزة على واتساب 📲</button>
 </div>
-
-<div class="card">
-<h3>🎮 بيانات الشحن</h3>
-<input id="pubgId" placeholder="🆔 ID ببجي">
-<input id="playerName" placeholder="👤 اسمك في اللعبة">
-<div class="pay">فودافون كاش للتحويل:<b>01208398454</b>واتساب للطلبات:<b>01103160633</b></div>
-</div>
-</div>
-
-<div id="page-account" class="card">
-<h3>👤 حسابي</h3>
-<input placeholder="📱 رقمك">
-<input placeholder="🆔 ID ببجي">
-<input placeholder="👤 اسمك في اللعبة">
-<a class="btn" href="#page-store" style="background:#25D366;color:#fff">📱 ارجع للبطاقات</a>
-<label for="login-check" class="btn" style="background:#333;color:#fff;cursor:pointer">تسجيل خروج - ارجع للدخول</label>
+<!-- مفيش حاجة تحت العجلة خالص -->
 </div>
 
 <!-- مودالات الدفع - الدفع من التطبيق -->
-<!-- 60 -->
 <div id="pay-60" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>60 شدة - EGP 62.26</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <p class="small">اختار طريقة الدفع - هيفتح التطبيق على طول</p>
 <div class="pay-opt">
 <a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></a>
 <a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح أنا فودافون</small></a>
-<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي<br><small>افتح InstaPay</small></a>
-</div>
-<p class="small">لو التطبيق مفتحش - دوس هنا:</p>
-<div class="pay-opt">
-<a href="https://play.google.com/store/apps/details?id=com.orange.myorange" style="background:#333">My Orange</a>
-<a href="https://play.google.com/store/apps/details?id=com.vodafone.cash" style="background:#333">فودافون كاش</a>
-<a href="https://play.google.com/store/apps/details?id=eg.com.instapay" style="background:#333">InstaPay</a>
+<a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
 <button type="button" class="btn" onclick="sendWA('60 شدة','EGP 62.26','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 <p class="small">الرسالة هتتبعت فيها 🆔 بتاعك وكل بياناتك</p>
 </div></div>
 
-<!-- 325 -->
 <div id="pay-325" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>325 شدة - EGP 313.84</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
-<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش<br><small>افتح My Orange</small></a>
-<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش<br><small>افتح أنا فودافون</small></a>
+<a href="intent://open#Intent;scheme=myorange;package=com.orange.myorange;end" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</a>
+<a href="intent://open#Intent;scheme=vodafone;package=com.vodafone.cash;end" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</a>
 <a href="intent://open#Intent;scheme=instapay;package=eg.com.instapay;end" style="background:#fff;color:#111">💜<br>انستا باي</a>
 </div>
 <button type="button" class="btn" onclick="sendWA('325 شدة','EGP 313.84','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
-<!-- 660 -->
 <div id="pay-660" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>660 شدة - EGP 628.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
@@ -174,7 +146,6 @@ a{color:#fff;text-decoration:none}
 <button type="button" class="btn" onclick="sendWA('660 شدة','EGP 628.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
-<!-- 1800 -->
 <div id="pay-1800" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>1800 شدة - EGP 1,708.43</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
@@ -185,7 +156,6 @@ a{color:#fff;text-decoration:none}
 <button type="button" class="btn" onclick="sendWA('1800 شدة','EGP 1,708.43','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
-<!-- 3850 -->
 <div id="pay-3850" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>3850 شدة - EGP 3,178.32</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
@@ -196,7 +166,6 @@ a{color:#fff;text-decoration:none}
 <button type="button" class="btn" onclick="sendWA('3850 شدة','EGP 3,178.32','أورانج كاش / فودافون كاش')" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
 </div></div>
 
-<!-- 8100 -->
 <div id="pay-8100" class="modal"><div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>8100 شدة - EGP 6,835.79</b><a href="#page-store" style="font-size:20px">✕</a></div>
 <div class="pay-opt">
@@ -211,22 +180,50 @@ a{color:#fff;text-decoration:none}
 <a href="#page-store"> <i>🏠</i> الرئيسية </a>
 <a href="#wheel-box"> <i>🎁</i> العروض </a>
 <a href="#wheel-box"> <i>🎡</i> الهدايا </a>
-<a href="#page-account"> <i>👤</i> الحساب </a>
+<a href="#page-store"> <i>👤</i> الحساب </a>
 </div>
 
 <script>
-// دي بس عشان رسالة الواتساب - الدخول والبطاقات شغالين من غيرها
+// حفظ الدخول علطول - لو سجل مرة يفضل متسجل
+function saveLogin(){
+  try{
+    var phone=document.getElementById("loginPhone").value.trim();
+    var id=document.getElementById("loginId").value.trim();
+    var name=document.getElementById("loginName").value.trim();
+    if(phone) localStorage.setItem("hamo_phone",phone);
+    if(id) localStorage.setItem("hamo_id",id);
+    if(name) localStorage.setItem("hamo_name",name);
+    if(phone && id) localStorage.setItem("hamo_logged","yes");
+  }catch(e){}
+}
+function doLogout(){
+  try{ localStorage.removeItem("hamo_logged"); }catch(e){}
+  document.getElementById("login-check").checked=false;
+  document.getElementById("page-login").scrollIntoView();
+}
+// أول ما الصفحة تفتح - لو متسجل قبل كده ادخل على طول
+try{
+  if(localStorage.getItem("hamo_logged")==="yes"){
+    document.getElementById("login-check").checked=true;
+    var p=localStorage.getItem("hamo_phone")||"";
+    var i=localStorage.getItem("hamo_id")||"";
+    var n=localStorage.getItem("hamo_name")||"";
+    if(document.getElementById("loginPhone")) document.getElementById("loginPhone").value=p;
+    if(document.getElementById("loginId")) document.getElementById("loginId").value=i;
+    if(document.getElementById("loginName")) document.getElementById("loginName").value=n;
+  }
+}catch(e){}
 function getVal(id){var el=document.getElementById(id);return el?el.value.trim():""}
+function getSaved(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function sendWA(card,price,method){
-  var phone=getVal("loginPhone")||getVal("pubgId");
-  var id=getVal("loginId")||getVal("pubgId");
-  var name=getVal("loginName")||getVal("playerName");
-  var pubg=getVal("pubgId")||id;
+  var phone=getVal("loginPhone")||getSaved("hamo_phone");
+  var id=getVal("loginId")||getSaved("hamo_id");
+  var name=getVal("loginName")||getSaved("hamo_name");
   var msg="أهلا HAMO 🔥%0A";
   msg+="🆔 ID التسجيل: "+(id||"-")+"%0A";
   msg+="📱 رقم الهاتف: "+(phone||"-")+"%0A";
   msg+="👤 اسم اللاعب: "+(name||"-")+"%0A";
-  msg+="🎮 ID ببجي: "+(pubg||"-")+"%0A";
+  msg+="🎮 ID ببجي: "+(id||"-")+"%0A";
   msg+="----------------%0A";
   msg+="💳 الكارت اللي اختاره: "+card+"%0A";
   msg+="💰 المبلغ اللي هيتحول: "+price+"%0A";
